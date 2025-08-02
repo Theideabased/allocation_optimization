@@ -290,35 +290,57 @@ class NigerianEmergencyDepartmentSimulation:
         self.results['total_patients'] += 1
         arrival_time = env.now
         
-        # Request bed based on strategy
+        # Determine bed allocation
         if self.strategy == 'optimized':
-            bed_request = yield env.process(self.optimized_nigerian_bed_allocation(env, patient))
+            if patient['is_critical']:
+                # Critical patients try critical beds first
+                if len(self.critical_beds.queue) + len(self.critical_beds.users) < self.critical_beds.capacity:
+                    bed_resource = self.critical_beds
+                elif len(self.general_beds.queue) + len(self.general_beds.users) < self.general_beds.capacity:
+                    bed_resource = self.general_beds
+                else:
+                    # No beds available
+                    patient['rejected'] = True
+                    self.results['rejected_patients'] += 1
+                    return
+            else:
+                # Non-critical patients use general beds
+                if len(self.general_beds.queue) + len(self.general_beds.users) < self.general_beds.capacity:
+                    bed_resource = self.general_beds
+                else:
+                    patient['rejected'] = True
+                    self.results['rejected_patients'] += 1
+                    return
         else:
-            bed_request = yield env.process(self.fifo_bed_allocation(env, patient))
+            # FIFO strategy
+            if len(self.beds.queue) + len(self.beds.users) < self.beds.capacity:
+                bed_resource = self.beds
+            else:
+                patient['rejected'] = True
+                self.results['rejected_patients'] += 1
+                return
         
-        if bed_request is None:
-            # Patient rejected
-            patient['rejected'] = True
-            self.results['rejected_patients'] += 1
-            return
-        
-        # Calculate waiting time
-        patient['waiting_time'] = env.now - arrival_time
-        patient['treatment_start'] = env.now
-        self.results['waiting_times'].append(patient['waiting_time'])
-        
-        # Nigerian healthcare resource allocation
-        with self.doctors.request() as doctor_req, self.nurses.request() as nurse_req:
-            yield doctor_req & nurse_req
+        # Request bed
+        with bed_resource.request() as bed_req:
+            yield bed_req
             
-            # Lab work for certain conditions
-            if patient['condition'] in ['malaria', 'diabetes_complications']:
-                with self.lab_services.request() as lab_req:
-                    yield lab_req
-                    yield env.timeout(30)  # Lab processing time
+            # Calculate waiting time
+            patient['waiting_time'] = env.now - arrival_time
+            patient['treatment_start'] = env.now
+            self.results['waiting_times'].append(patient['waiting_time'])
             
-            # Treatment process
-            yield env.timeout(patient['treatment_time'])
+            # Nigerian healthcare resource allocation
+            with self.doctors.request() as doctor_req, self.nurses.request() as nurse_req:
+                yield doctor_req & nurse_req
+                
+                # Lab work for certain conditions
+                if patient['condition'] in ['malaria', 'diabetes_complications']:
+                    with self.lab_services.request() as lab_req:
+                        yield lab_req
+                        yield env.timeout(30)  # Lab processing time
+                
+                # Treatment process
+                yield env.timeout(patient['treatment_time'])
         
         # Calculate costs in Naira
         patient['cost_naira'] = self.calculate_nigerian_cost(patient)
@@ -327,37 +349,11 @@ class NigerianEmergencyDepartmentSimulation:
         patient['outcome'] = self.determine_outcome(patient)
         patient['departure_time'] = env.now
         
-        # Release bed
-        bed_request.release()
-        
         # Store patient data
         self.results['patients'].append(patient)
         
         # Update Nigerian-specific metrics
         self.update_nigerian_metrics(patient)
-    
-    def optimized_nigerian_bed_allocation(self, env, patient):
-        """Optimized bed allocation for Nigerian emergency departments"""
-        if patient['is_critical']:
-            # Try critical beds first
-            if len(self.critical_beds.queue) < self.critical_beds.capacity:
-                return self.critical_beds.request()
-            # Fall back to general beds if critical beds full
-            elif len(self.general_beds.queue) < self.general_beds.capacity:
-                return self.general_beds.request()
-        else:
-            # Non-critical patients use general beds
-            if len(self.general_beds.queue) < self.general_beds.capacity:
-                return self.general_beds.request()
-        
-        # Reject if no beds available
-        return None
-    
-    def fifo_bed_allocation(self, env, patient):
-        """FIFO bed allocation"""
-        if len(self.beds.queue) < self.beds.capacity:
-            return self.beds.request()
-        return None
     
     def calculate_nigerian_cost(self, patient):
         """Calculate treatment costs in Nigerian Naira"""
