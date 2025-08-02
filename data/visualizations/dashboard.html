@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Department Analysis Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .header { background-color: #2c3e50; color: white; padding: 20px; text-align: center; border-radius: 10px; }
+        .section { background-color: white; margin: 20px 0; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .metric { display: inline-block; margin: 10px; padding: 15px; background-color: #ecf0f1; border-radius: 5px; text-align: center; }
+        .metric h3 { margin: 0; color: #2c3e50; }
+        .metric p { margin: 5px 0 0 0; font-size: 24px; font-weight: bold; color: #e74c3c; }
+        .links { display: flex; flex-wrap: wrap; }
+        .link-button { 
+            display: inline-block; margin: 10px; padding: 15px 25px; 
+            background-color: #3498db; color: white; text-decoration: none; 
+            border-radius: 5px; transition: background-color 0.3s;
+        }
+        .link-button:hover { background-color: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏥 Emergency Department Analysis Dashboard</h1>
+        <p>Comprehensive analysis of bed allocation optimization</p>
+        <p><em>Generated on 2025-08-02 12:17:39</em></p>
+    </div>
+    
+    <div class="section">
+        <h2>📊 Key Performance Metrics</h2>
+        <div class="metric">
+            <h3>Total Beds</h3>
+            <p>38</p>
+        </div>
+        <div class="metric">
+            <h3>Simulation Period</h3>
+            <p>24 Hours</p>
+        </div>
+        <div class="metric">
+            <h3>Strategies Compared</h3>
+            <p>2</p>
+        </div>
+        <div class="metric">
+            <h3>Analysis Types</h3>
+            <p>5</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>🔗 Interactive Visualizations</h2>
+        <div class="links">
+            <a href="arrival_patterns.html" class="link-button">📈 Arrival Patterns</a>
+            <a href="waiting_time_analysis.html" class="link-button">⏱️ Waiting Time Analysis</a>
+            <a href="bed_utilization_dashboard.html" class="link-button">🛏️ Bed Utilization</a>
+            <a href="../analysis/simulation_results_visualization.png" class="link-button">📊 Simulation Results</a>
+            <a href="../analysis/performance_report.md" class="link-button">📋 Performance Report</a>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>📁 Available Data Files</h2>
+        <ul>
+            <li><strong>Raw Data:</strong> A&E department observations, California ED data</li>
+            <li><strong>Processed Data:</strong> Cleaned patient records, simulation parameters</li>
+            <li><strong>Synthetic Data:</strong> Generated patient datasets for testing</li>
+            <li><strong>Results:</strong> Simulation outputs, performance comparisons</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>🚀 Quick Actions</h2>
+        <div class="links">
+            <a href="#" class="link-button" onclick="alert('Run: python data_collector.py')">🔄 Refresh Data</a>
+            <a href="#" class="link-button" onclick="alert('Run: python ed_simulation.py')">▶️ Run Simulation</a>
+            <a href="#" class="link-button" onclick="alert('Run: python data_analyzer.py')">📊 Update Analysis</a>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>ℹ️ About This Analysis</h2>
+        <p>This dashboard provides comprehensive analysis of emergency department bed allocation strategies. 
+        The analysis compares First-In-First-Out (FIFO) allocation with an optimized priority-based strategy 
+        using discrete event simulation.</p>
+        
+        <h3>Key Features:</h3>
+        <ul>
+            <li>Real-time patient arrival pattern analysis</li>
+            <li>Waiting time optimization comparison</li>
+            <li>Bed utilization monitoring</li>
+            <li>Performance metrics tracking</li>
+            <li>Interactive visualizations</li>
+        </ul>
+    </div>
+</body>
+</html>
+        

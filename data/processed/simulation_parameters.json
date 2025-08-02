@@ -1,0 +1,26 @@
+{
+  "total_beds": 38,
+  "average_arrival_rate": 6.0,
+  "hourly_arrival_pattern": {
+    "8": 1,
+    "9": 2,
+    "10": 4,
+    "11": 5,
+    "12": 4,
+    "13": 6,
+    "14": 3,
+    "15": 4,
+    "16": 1
+  },
+  "treatment_time_stats": {
+    "mean": 154.0,
+    "std": 356.3198803643394,
+    "min": 23.0,
+    "max": 1438.0,
+    "median": 60.0
+  },
+  "bed_utilization": 0.5,
+  "rejection_rate": 0.5,
+  "peak_hours": "13",
+  "off_peak_hours": "8"
+}

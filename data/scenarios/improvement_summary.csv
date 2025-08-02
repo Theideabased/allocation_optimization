@@ -1,0 +1,6 @@
+Scenario,FIFO_Wait_Time,Optimized_Wait_Time,Wait_Time_Improvement_%,FIFO_Throughput,Optimized_Throughput,Throughput_Improvement_%,Utilization_Improvement_%
+Low demand period,0.0,0.0,0.0,2,3,50.0,0.0
+Moderate demand period,0.0,0.0,0.0,14,15,7.142857142857142,0.0
+High demand period,0.0,0.8522381337829847,-852.2381337829847,27,25,-7.4074074074074066,0.0
+Peak demand period,0.0,0.33311251233457184,-333.1125123345718,41,28,-31.70731707317073,0.0
+Crisis demand period,0.0,15.63402245907141,-15634.022459071408,59,67,13.559322033898304,0.0

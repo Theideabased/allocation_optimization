@@ -1,0 +1,28 @@
+{
+  "total_patients": 2000,
+  "avg_waiting_time": 147.953,
+  "avg_treatment_time": 69.787,
+  "avg_cost_naira": 24037.7185,
+  "insurance_coverage": {
+    "Self-Pay": 1515,
+    "NHIS": 296,
+    "Private": 189
+  },
+  "top_conditions": {
+    "malaria": 475,
+    "respiratory_infections": 368,
+    "trauma": 292,
+    "road_traffic_accidents": 292,
+    "hypertensive_crisis": 197
+  },
+  "acuity_distribution": {
+    "1": 94,
+    "2": 520,
+    "3": 689,
+    "4": 490,
+    "5": 207
+  },
+  "seasonal_patterns": {
+    "Rainy Season": 2000
+  }
+}

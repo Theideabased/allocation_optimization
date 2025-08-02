@@ -1,0 +1,2045 @@
+\textbf{OPTIMIZATION OF BED ALLOCATION IN AN EMERGENCY CLINIC USING
+DISCRETE EVENT SIMULATION}
+
+\textbf{BY}
+
+\textbf{SANUSI, BARAKAT BOLAJI}
+
+\textbf{239099005}
+
+\textbf{SUPERVISED BY:}
+
+\textbf{DR. SOLOMON NWANERI}
+
+\textbf{DEPARTMENT OF BIOMEDICAL ENGINEERING}
+
+\textbf{COLLEGE OF MEDICINE}
+
+\textbf{SCHOOL OF POSTGRADUATE STUDIES}
+
+\textbf{UNIVERSITY OF LAGOS.}
+
+\textbf{OCTOBER, 2024.}
+
+\begin{quote}
+\textbf{CERTIFICATION}
+\end{quote}
+
+This is to certify that this project titled \textbf{``OPTIMIZATION OF
+BED ALLOCATION IN AN EMERGENCY CLINIC USING DISCRETE EVENT SIMULATION''}
+carried out by \textbf{Sanusi Barakat Bolaji} with matric number
+239099005 and submitted to the School of Postgraduate Studies,
+University of Lagos meets the requirement for the award of Master of
+Science degree in Biomedical Engineering.
+
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- --
+
+\textbf{DR. SOLOMON C. NWANERI} \textbf{DATE}
+
+B.Eng. M.Sc. (FUTO)M.Sc. (UNILAG) PhD (UI)
+
+Regd. Engr. MNSE,
+
+\textbf{SUPERVISOR}
+
+Dept. of Biomedical Engineering,
+
+University of Lagos
+
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- --
+
+\textbf{PROF. EPHRAIM O. NWOYE DATE}
+
+B.Eng. (UNN) M.Sc. (UNILAG) PhD (Newcastle)
+
+Regd. Engr.
+
+\textbf{HEAD OF DEPARTMENT}
+
+\textbf{DECLARATION}
+
+I declare that this research study is a record of the research work
+carried out by me. I also certify that this is original research and has
+not been used to obtain any previous degree or has been published to the
+best of my knowledge.
+
+\textbf{ACKNOWLEDGEMENTS}
+
+I would like to extend my heartfelt gratitude to my supervisor, Dr. S.C.
+Nwaneri, for his unwavering support, guidance, and encouragement
+throughout this research project. His insightful feedback and patience
+have been instrumental in shaping the development of my work. I also
+wish to acknowledge my lecturers, Prof. E.O. Nwoye, Dr. S.C. Nwaneri,
+and Dr. O.A. Adeleye, whose contributions have significantly influenced
+my achievements to date.
+
+I am profoundly thankful to my husband, Engr. Asiru Azeez, my mother,
+Mrs. K.O. Sanusi, and Mrs. Adegbite, for their steadfast support during
+my academic journey. Additionally, I appreciate my siblings, classmates,
+and friends for their encouragement.
+
+Lastly, I hold in high regard all those whose contributions have been
+vital to the successful transformation of my academic experience.
+
+\textbf{DEDICATION}
+
+This research work is dedicated to Almighty Allah for the successful
+completion of my Masters programme.
+
+\textbf{ABSTRACT}
+
+Efficient bed allocation in emergency departments is crucial for
+reducing patient wait times and enhancing resource efficiency. The
+unpredictable nature of patient arrivals, along with varying lengths of
+treatment, poses significant challenges for effective bed management.
+This study investigates the application of Discrete Event Simulation
+(DES), utilizing the SimPy a Python-based framework for computational
+intelligence and machine learning, to model, address the challen ges ,
+and improve bed allocation in emergency departments. This research
+employs Discrete Event Simulation (DES) utilizing the SimPy framework to
+analyze and refine bed allocation strategies within an emergency clinic
+environment, contrasting a conventional First-In-First-Out (FIFO) method
+with a more optimized allocation approach. The findings reveal that the
+optimized strategy significantly surpasses the FIFO method, resulting in
+a peak queue length of merely 2 patients with consecutive non-zero wait
+times, in contrast to a maximum queue length of 6 observed with FIFO.
+Furthermore, the optimized approach decreases the average waiting time
+for patients to 0.99 minutes, a reduction from 1.25 minutes associated
+with FIFO, and lowers the number of patients facing any wait from 9 to
+4, representing a reduction of over 50\%. Importantly, the optimized
+strategy accomplishes these improvements while utilizing more than 50\%
+fewer beds than the FIFO method necessitates, highlighting its
+effectiveness in resource management. These findings offer valuable
+insights into how focused optimization techniques can enhance patient
+flow, diminish waiting times, and optimize resource allocation in
+high-demand clinical environments.
+
+Keywords: Algorithm, Python-based, machine learning, Discrete event
+simulation
+
+\textbf{\hfill\break
+}
+
+\textbf{TABLE OF CONTENT}
+
+Title Page
+
+Certification i
+
+Declaration ii
+
+Acknowledgement iii
+
+Dedication iv
+
+Abstract v
+
+Table of Content vi
+
+List of Figures viii
+
+List of Tables ix
+
+\textbf{CHAPTER ONE - INTRODUCTION}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Background of study 1
+\item
+  Statement of problem 3
+\item
+  Aim and Objectives of the study 3
+\item
+  Significance of the study 4
+\item
+  Scope and limitation of the study 5
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    Scope 5
+  \item
+    Limitations 5
+  \end{enumerate}
+\item
+  Operational definition of terms 6
+\end{enumerate}
+
+\textbf{CHAPTER TWO -- LITERATURE REVIEW}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    Emergency Departments in Hospitals 8
+  \item
+    Importance Of Efficient Bed Allocation In Emergency Department 9
+  \item
+    Bed Allocation 12
+
+    \begin{enumerate}
+    \def\labelenumiii{\arabic{enumiii}.}
+    \item
+      Hospital Bed Allocation Problem 12
+    \end{enumerate}
+  \item
+    Discrete Event Simulation 16
+
+    \begin{enumerate}
+    \def\labelenumiii{\arabic{enumiii}.}
+    \item
+      Overview Of Discrete Event Simulation 16
+    \item
+      Applications Of Discrete Event Simulation 16
+    \item
+      Relevance of DES to Solving Hospital Bed Allocations. 17
+    \end{enumerate}
+  \item
+    Review Of Previous Studies 18
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{CHAPTER THREE -- METHODOLOGY}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    Introduction 23
+  \item
+    Materials And Technologies 23
+  \item
+    Method 24
+
+    \begin{enumerate}
+    \def\labelenumiii{\arabic{enumiii}.}
+    \item
+      Mathematical Variables And Parameters 25
+    \item
+      Formulation Of The Bed Allocation Problem 26
+    \item
+      Development Of Solution Algorithm For The Bed Allocation Problem
+      28
+    \item
+      Model Application 30
+    \end{enumerate}
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{CHAPTER FOUR -- RESULT \& DISCUSSION}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\item
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    Result 31
+  \item
+    Discussion 33
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{CHAPTER FIVE -- CONCLUSION \& RECOMMENDATION}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\item
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    Conclusion 35
+  \item
+    Recommendations 35
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{REFERENCES} 37
+
+\textbf{APPENDIX} 43
+
+\textbf{LIST OF FIGURES}
+
+Fig 2.1: Emergency Admission flow 8
+
+Fig 3.1: Flowchart for first-in-first-out method 27
+
+Fig 3.2: Flowchart of optimization algorithm (priority \& treatment time
+based) 28
+
+Fig 4.1: Result of patient waiting time plot for first in first out
+method 31
+
+Fig 4.2: Result of Patient waiting time plot for optimization method 32
+
+\textbf{LIST OF TABLES}
+
+Table 2.1: Review of Selected studies 21
+
+Table 4.1: Input \& Output simulation results 30
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+\end{enumerate}
+
+\textbf{CHAPTER 1}
+
+\textbf{INTRODUCTION}
+
+\textbf{1.1 Background of the Study}
+
+The effective distribution of beds within emergency departments is
+essential for enhancing patient care and optimizing resource use.
+Patients typically spend a significant portion of their hospitalization
+in beds situated within wards. These wards, which are staffed and
+equipped with medical resources, constitute one of the most expensive
+assets in healthcare facilities and are categorized as inpatient care
+units, offering accommodations, beds, and fundamental services (Peter
+\emph{et al}., 2012). To evaluate the repercussions of their decisions
+on overall system performance, healthcare practitioners require robust
+tools such as simulation, which enables the examination of various
+scenarios in a controlled environment (Thorwarth \emph{et al}., 2016).
+Simulation entails the temporal replication of the operations of a
+real-world system, facilitating the identification of critical
+junctures, bottlenecks, and the exploration of "what-if" scenarios
+without incurring real-world practical or financial risks (Landa, 2018).
+It can assess the implications of different healthcare interventions,
+taking into account behavioral factors and personalized decision-making,
+while determining the most favorable scenario based on defined outcome
+metrics (Ramwadhdoeb, 2019).
+
+A simulation study commences with the development of a conceptual model
+that encapsulates the system\textquotesingle s issues based on
+theoretical frameworks or empirical observations (Hajjarsaraei \emph{et
+al}., 2018). This model encompasses various components, including
+objectives, inputs, outputs, content, boundaries, assumptions, and
+simplifications (Pongjetanapong \emph{et al}., 2018). Subsequently, the
+conceptual model is converted into computer software, which aids
+healthcare professionals in comprehending the interrelations between
+input and output variables within the actual system (Brailsford et al.,
+2000).
+
+In emergency Discrete Event Simulation (DES) is a powerful modeling
+technique that replicates real-world systems by simulating individual
+events as they unfold over time. It holds significant relevance in data
+science, with wide-ranging applications across fields such as operations
+research, supply chain management, healthcare systems, transportation,
+and finance. (Vitto, 2024).Discrete-event simulation (DES), also known
+as a time-to-event model, is particularly suitable for complex problems,
+such as those in healthcare (Chahal \emph{et al}., 2013). DES is a
+computer-based operations research technique that models systems as
+networks of queues and activities, allowing for the evaluation,
+prediction, and optimization of a proposed or existing system where
+changes occur at discrete points over time (Qureshi e\emph{t al}.,
+2019).
+
+SimPy is a discrete-event simulation framework that operates on a
+process-based model and is built upon standard Python programming
+(Wikipedia). This framework will be employed to create a model for bed
+allocation in emergency departments within hospitals. It is implemented
+in Python and can be invoked from this programming language. Unlike many
+other simulation packages that utilize threads, SimPy innovatively
+leverages the capabilities of Python\textquotesingle s generators
+(SimPy.readthedocs).
+
+Simulation helps decision-makers understand complex systems and assess
+their performance under uncertain conditions. Optimization complements
+this by exploring a broader range of solutions rather than relying
+solely on pre-determined alternatives in a simulation study. Simulation
+optimization, or optimization through simulation, combines the
+advantages of both stochastic simulation and optimization (Fu 2002).
+
+\textbf{1.2 Statement of the Problem}
+
+Emergency clinic faces a critical bed allocation crisis, severely
+impacting its ability to deliver timely and effective patient care.
+Overcrowding, stemming from a surge in patient volume and exacerbated by
+peak demand periods, routinely overwhelms the clinic\textquotesingle s
+capacity. This results in unacceptably long wait times and delays in
+securing beds for patients requiring urgent attention (ACEM, 2000).
+
+Moreover, the issue of inefficient bed management practices, Ineffective
+communication between departments and the lack of real-time monitoring
+of bed availability contribute to these inefficiencies. Consequently,
+beds that could be used remain vacant due to delays in patient discharge
+or transfer, further restricting the clinic's ability to quickly
+accommodate new patients.
+
+These challenges significantly affect patient outcomes, as delays in
+care can lead to the deterioration of medical conditions. The combined
+issues of patient flow bottlenecks and inefficient bed management
+underscore the need for a thorough review and improvement of the bed
+allocation process. Addressing these problems is crucial for enhancing
+care quality and ensuring that all patients receive prompt and
+appropriate treatment. It is hoped that the simplicity of the model and
+the usefulness of the results will induce practitioners to use this type
+of formal analysis for bed allocation in an institutional setting on a
+routine basis.
+
+\textbf{1.3 AIM AND OBJECTIVES}
+
+The aim of this study is to develop an optimization model for an
+emergency clinic in bed allocation using discrete event simulation.
+
+The objectives of the study are to:
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Formulate the emergency department bed allocation problem
+\item
+  Develop a solution algorithm for the optimization of the problem
+\item
+  Apply the optimization model to real life problem
+\end{enumerate}
+
+\textbf{1.4 Significance of the Study}
+
+The allocation of bed in the emergency department using discrete event
+simulation holds significant importance for improving healthcare
+delivery and operational efficiency. By analyzing bed allocation through
+the use of discrete event simulation, healthcare facilities can reduce
+overcrowding, minimize wait times, and ensure that patients are placed
+in appropriate care areas promptly. This leads to faster admissions,
+discharges, and transfers, ultimately enhancing the quality of care and
+improving patient outcomes.
+
+Also, using discrete event simulation, for bed allocation allows
+healthcare providers to better manage their resources during peak times
+or emergencies. The system can prioritize patients based on urgency and
+availability of resources, helping to make informed decisions that
+prevent delays in critical care.
+
+Furthermore, data collected from SimPy can be used for ongoing
+evaluation and improvement, providing insights into patient demand,
+resource allocation, and staffing needs. This data-driven approach
+ensures that the emergency department operates more effectively,
+especially during high-demand situations, resulting in better
+preparedness and more sustainable healthcare management.
+
+\textbf{1.5 Scope and Limitations of The Study}
+
+\textbf{1.5.1 Scope}
+
+The scope of this project is as follows
+
+\begin{enumerate}
+\def\labelenumi{\Roman{enumi}.}
+\item
+  Bed Allocation Process: This involves the systematic assignment of
+  available beds to incoming patients, taking into account their
+  specific needs and the current occupancy levels of the clinic.
+  Patients are prioritized based on factors such as urgency, critical
+  condition, or particular medical requirements.
+\item
+  Discrete Event Simulation (DES): The application of DES allows for the
+  simulation of patient flow within the emergency clinic, with a focus
+  on patterns of bed utilization, patient waiting times, and rates of
+  discharge. Various scenarios regarding patient arrival rates, triage
+  priorities, and treatment durations are simulated to assess their
+  effects on the efficiency of bed allocation.
+\item
+  Optimization Algorithms: This entails the investigation of
+  optimization methods, including heuristic algorithms and machine
+  learning models, aimed at enhancing bed allocation processes and
+  reducing waiting times. The goal is to identify the most effective
+  strategies for bed utilization that alleviate bottlenecks and enhance
+  the overall efficiency of the clinic.
+\end{enumerate}
+
+\textbf{1.5.2 Limitations}
+
+\begin{enumerate}
+\def\labelenumi{\Roman{enumi}.}
+\item
+  The precision of the simulation is contingent upon the quality and
+  accessibility of real-world data, including metrics such as patient
+  arrival rates, treatment durations, and bed turnover times.
+\item
+  The projects necessitate the simplification of certain elements within
+  the clinical environment, such as the assumption of uniform patient
+  groups or fixed treatment durations, which could constrain the realism
+  of the simulation.
+\item
+  Emergency clinics encounter unpredictable occurrences, such as sudden
+  surges in patient numbers due to accidents or pandemics, which may not
+  be entirely represented in the simulation. The project concentrates
+  exclusively on bed allocation, neglecting other vital resources (e.g.,
+  staff availability, medical equipment) that also influence the
+  clinic\textquotesingle s overall efficiency.
+\item
+  Developing and executing discrete event simulations can be
+  labor-intensive, particularly when modeling intricate systems.
+\end{enumerate}
+
+\textbf{1.6} \textbf{Operational Definition of Terms}
+
+I. The emergency department commonly referred to as an accident and
+emergency department (A\&E), emergency room (ER), emergency ward (EW),
+or casualty department, is a specialized medical facility dedicated to
+emergency medicine. It focuses on the acute care of patients who arrive
+without a prior appointment, either independently or via ambulance
+transport.
+
+II. Discrete event simulation represents the functioning of a system
+through a series of events occurring over time. Each event takes place
+at a specific moment and signifies a transition in the
+system\textquotesingle s state.
+
+III SimPy serves as a foundational tool for conducting simulations,
+providing essential components for generating data that can be utilized
+for visualization and analytical purposes.
+
+IV Python: This is a high-level, general-purpose programming language.
+Its design philosophy emphasizes code readability with the use of
+significant indentation.
+
+\textbf{CHAPTER 2}
+
+\textbf{LITERATURE REVIEW}
+
+\textbf{2.1 Emergency Departments in Hospitals}
+
+The Emergency Department (ED) plays a crucial role in providing urgent
+care to patients who arrive without prior appointments. Demand for ED
+services is increasing at a rate faster than population growth
+FitzGerald et al., (2012) and bed availability Forero et al., (2010).
+The availability of hospital bed at emergency department is growing
+rapidly than the population.
+
+Emergency departments (EDs) are designed to offer consistent access to
+unscheduled acute care, making them less likely to admit patients to the
+hospital. A large national survey, along with observational studies, has
+shown that patients often struggle to secure timely sick visits with
+primary care providers due to full schedules, lack of after-hours
+services, and the fact that many acute issues are not easily managed in
+office settings without essential laboratory and imaging resources
+(Beal, 2007).
+
+ED arrivals admissions R transfer discharge
+
+Figure 2.1: Emergency Admission flow
+
+\textbf{2.2 Important Of Efficient Bed Allocation In Emergency
+Department}
+
+Efficient bed allocation within the emergency department (ED) is vital
+for maintaining a seamless patient flow, alleviating overcrowding, and
+enhancing the overall performance of the hospital. This process
+significantly influences patient care, resource management, and
+operational effectiveness. The following points highlight the importance
+of effective bed allocation in the ED \textbf{(}Vicente et al.,
+2021\textbf{)}:
+
+1. Reduced Patient Waiting Times
+
+Accelerated admission process: Effective bed allocation facilitates the
+swift transfer of patients requiring admission from the ED to suitable
+inpatient units, thereby reducing the duration patients wait in the ED
+for bed availability.
+
+Enhanced patient outcomes: Extended waiting periods in the ED can result
+in treatment delays, deterioration of patient conditions, and an
+increased risk of mortality. Prompt bed allocation ensures that patients
+receive necessary care without unnecessary delays.
+
+2. Decreased ED Overcrowding
+
+Improved patient flow: Efficient bed allocation prevents bottlenecks in
+the ED by creating space for incoming patients. Overcrowding arises when
+patients cannot be moved to inpatient beds, leading to delays in care
+delivery.
+
+Increased patient safety: Overcrowded EDs can compromise patient care,
+elevate infection risks, and place additional stress on healthcare
+personnel. Effective bed allocation alleviates these challenges by
+minimizing congestion.
+
+3. Improved Resource Utilization
+
+Maximized use of ED space: Efficient bed allocation guarantees that the
+available space in the ED is utilized to its fullest potential, avoiding
+both underuse and overuse of specific areas. This enables healthcare
+providers to serve more patients and reduce treatment delays.
+
+Enhanced staff efficiency: Effective bed management allows healthcare
+professionals to better handle their workloads, thereby reducing the
+risk of burnout among nurses and physicians by distributing patient
+loads more evenly across departments.
+
+4. Enhanced Emergency Department Performance
+
+Reduction of boarding time: "Boarding" refers to the situation where
+admitted patients remain in the ED while awaiting an inpatient bed.
+
+Increased throughput: The speed at which patients are admitted or
+discharged directly influences the emergency
+department\textquotesingle s capacity to manage incoming cases.
+Effective bed allocation enhances patient flow, enabling the department
+to accommodate a greater number of patients while maintaining high
+standards of care.
+
+5. Timely Care for Critical Patients
+
+Prioritization of emergency cases: Effective bed allocation guarantees
+that critically ill or trauma patients receive prompt access to the
+necessary level of care. This is especially vital for those requiring
+intensive care unit beds or specialized treatment.
+
+Rapid response to emergencies: During times of heightened demand, such
+as natural disasters or mass casualty incidents, efficient bed
+allocation is essential for sustaining the emergency
+department\textquotesingle s ability to respond swiftly and allocate
+resources to those in greatest need.
+
+6. Improved Patient Satisfaction
+
+Better patient experience: Shorter wait times, expedited admissions, and
+seamless transitions to inpatient care significantly enhance patient
+satisfaction. Lengthy waits in the emergency department often lead to
+dissatisfaction, and effective bed allocation plays a key role in
+mitigating this concern.
+
+Reduced frustration for families: Families often endure stress and
+anxiety when they perceive delays in treatment or admission. Efficient
+bed management can alleviate these frustrations, thereby enhancing the
+hospital\textquotesingle s reputation for delivering timely care.
+
+7. Prevention of Ambulance Diversion
+
+Avoidance of ED closures to new patients: Overcrowding in emergency
+departments due to poor bed allocation can result in hospitals
+implementing "ambulance diversion," redirecting ambulances to other
+facilities. This can hinder timely care for critically ill patients and
+place additional strain on other hospitals. Effective bed allocation
+helps prevent overcrowding, thereby minimizing the necessity for
+diversion.
+
+8. Cost Efficiency
+
+Reduced operational costs: Overcrowding in the emergency department
+leads to increased operational expenses due to the need for additional
+staff, equipment, and prolonged patient stays. Efficient bed allocation
+streamlines operations and curtails these unnecessary costs by ensuring
+a steady patient flow and effective management.
+
+\textbf{2.3 Bed Allocation}
+
+Bed allocation is the organized procedure of assigning hospital beds to
+patients, taking into account factors such as medical requirements,
+availability of resources, and individual patient needs. This procedure
+is essential for enhancing hospital efficiency and guaranteeing that
+patients receive prompt care, all while making the best use of
+constrained resources (library.fiveable.me).
+
+\textbf{2.3.1 Hospital Bed Allocation Problem}
+
+Hospital bed allocation problem is defined as the disarray procedure of
+assigning hospital beds to patients, taking into account factors such as
+medical requirements, availability of resources, and individual patient
+needs. This procedure is essential for enhancing hospital efficiency and
+guaranteeing that patients receive prompt care, all while making the
+best use of constrained resource (library.fiveable.me). As a critical
+component of medical services, emergency departments (EDs) operate
+around the clock, providing immediate care to those in urgent need
+(Cannoodt \emph{et al}., 2012). These facilities are among the few that
+remain perpetually accessible, offering assistance to all individuals
+regardless of their social or economic status, and without the necessity
+of prior appointments (Babatunde \emph{et al}., 2020). For over a
+decade, Nigeria has faced significant challenges related to overcrowding
+and insufficient bed availability in its emergency tertiary healthcare
+facilities. There is a growing recognition among both the public and
+healthcare professionals regarding the inability of
+Nigeria\textquotesingle s emergency rooms to meet the current demand.
+The escalating issues of bed shortages and overcrowding have effectively
+reached the limits of Nigeria\textquotesingle s emergency health
+services. This situation, characterized by urgent congestion and a lack
+of available beds, now jeopardizes access to emergency services for
+those who need them most. The evident disparity in
+Nigeria\textquotesingle s emergency centers, where the number of
+patients far exceeds the available beds, highlights a clear mismatch
+between demand and supply. Interestingly, this excessive utilization of
+emergency services is not primarily driven by individuals with
+non-urgent conditions misusing these facilities. Instead, it stems from
+a rise in patients requiring hospitalization or intensive care due to
+severe illnesses or injuries (Mac \emph{et al}., 2019).
+
+The problem is usually caused by overcrowding and congestions in
+hospitals. In densely populated cities like Lagos with inadequate
+hospitals the number of patients in need of general and specialized
+medical services is enormous.
+
+The Emergency Department (ED) is frequently identified as one of the
+most overcrowded areas within the inpatient healthcare system. Delays
+experienced in the ED can have detrimental effects on patient outcomes
+(Alavi-Moghaddam \emph{et al}., 2012). The phenomenon of crowding in the
+ED occurs when the patient count exceeds the number of available
+treatment spaces or when the staff-to-patient ratio is inadequate.
+Conversely, overcrowding denotes an extreme level of congestion, wherein
+the patient volume in the ED treatment areas forces the department to
+operate beyond its designed capacity (Schneider \emph{et al}., 2013).
+
+In the realm of Emergency Medicine, the challenge of overcrowding in
+Emergency Departments (EDs) is acknowledged as a critical public health
+issue. This situation negatively impacts the quality of care, leading to
+prolonged wait times, delays in diagnosis and treatment, and deferrals
+in the management of critically ill patients. Furthermore, it
+contributes to escalating healthcare costs, often resulting in
+unnecessary diagnostic tests, and ultimately culminates in patient
+dissatisfaction (Pollaris \emph{et al}., 2016).
+
+Overcrowding in the ED can occur under the following situations: a large
+volume of patients waiting to be seen (input), long delays in assessing
+or treating patients already in the ED (throughput), or impediments to
+patients leaving the ED after treatment (output) ( Sprivulis, 2006) .It
+is also the result of admission congestion(Asplin \emph{et al}., 2007).
+Firstly, reducing the number of patients in the emergency department
+(ED) without ensuring a smooth transition for patient flow through the
+hospital and increasing capacity can fail to properly address the
+underlying issues in the ED. Secondly, encouraging early discharges from
+inpatient wards without proper coordination can exacerbate the problem
+(IHI, 2003).
+
+Poor bed allocation could cause overcrowding in Emergency Department
+leading to increase in mortality (Sprivulis \emph{et al}., 2006).
+Therefore, when allocating medical resources under public health
+emergencies, it is necessary to consider the efficient utilization of
+medical resources and achievement of multiple goals.~
+
+Alternative healthcare facilities, including primary care units situated
+in proximity to hospitals, have been established to manage non-urgent
+patients who either arrive at the emergency department (ED)
+independently or have been misdirected there. These facilities have
+contributed to alleviating the issue of overcrowding in emergency
+departments. The term "inappropriate" use of emergency departments
+refers to the excessive utilization of these services in Western
+societies (Philips \emph{et al}., 2010).
+
+A prevalent issue is the gap between the available Hospital Bed Capacity
+and the number of patients requiring urgent care and admission. This
+situation is not unexpected, given that Nigeria\textquotesingle s bed
+capacity is recorded at 0.9 hospital beds per 1,000 individuals, which
+represents a significant shortfall in comparison to the global average
+of 2.3 hospital beds per 1,000 individuals ( Razzak et al 2002).
+
+The limited capacity of hospital beds is intricately associated with
+both understaffing and overcrowding in tertiary healthcare institutions.
+In certain tertiary facilities, the issue extends beyond the mere lack
+of available beds for inpatient admissions; it also involves a shortage
+of healthcare professionals, including doctors and nurses, who are
+unable to extend care to additional patients due to their existing
+workload (Blom \emph{et at}., 2015)
+
+Consequently, the health of patients is adversely affected by both acute
+and chronic shortages of hospital beds. This predicament has become a
+global concern, evolving into a significant crisis that demands urgent
+intervention, particularly regarding the scarcity of beds in acute and
+critical care units. The situation is exacerbated in developing regions
+such as Nigeria, where disparities in the distribution of healthcare
+resources, driven by poverty, inequality, and other factors, have a
+profound impact (Pollaris \emph{et al}., 2016).
+
+Data indicates that Nigeria had 19,907 hospital beds in 2018, with a bed
+turnover rate of 99.7\% and an average patient stay of 3.3 days (The
+World Bank, 2020). The hospital bed-to-population ratio in Nigeria
+stands at 0.9, which is inadequate (The World Bank, 2020).. The
+consequences of bed shortages on patients are undeniably severe.
+Research has shown that a lack of available beds can lead to poor health
+outcomes for patients awaiting treatment, ultimately resulting in
+increased mortality rates in emergency departments due to complications
+arising before medical intervention is provided.
+
+Moreover, insufficient hospital beds prolong the waiting times for
+patients in outpatient clinics. Findings from another study indicate
+that the early discharge of hospitalized patients by clinicians is often
+a direct result of bed shortages. While it is acknowledged that hospital
+mattresses and bedding play a therapeutic role and enhance patient
+comfort, the overall implications of bed shortages can lead to
+significant adverse effects on patient health (Babatunde et al., 2020).
+
+\textbf{2.4 Discrete Event Simulation}
+
+\textbf{2.4.1 Overview of Discrete Event Simulation}
+
+\textbf{Discrete Event Simulation (DES)} is a powerful method for
+modeling the operation of complex systems, where changes occur at
+distinct points in time due to specific events. It is widely used in
+various fields such as manufacturing, healthcare, telecommunications,
+and logistics to analyze and improve system performance.
+
+\textbf{2.4.2 Applications of Discrete Event Simulation}
+
+Simulation models are utilized to explore various bed assignment
+policies in specific hospital case studies. For instance, Braaksma
+\emph{et al., (2000}) examined different policies for reserving beds for
+patients scheduled for surgery. Similarly, Landa \emph{et al}., (2018)
+evaluated policies for reserving beds for patients admitted through the
+emergency department\textbf{.} Simulation has also been applied in
+patient queuing. For example, a simulation model was used to analyze
+hospital emergency care flows with the aim of improving the flows,
+resource allocation, and patient waiting times (Philips \emph{et al}.,
+2010).
+
+Simulation studies have given useful insights on bed allocation (Cochran
+\emph{et al}., 2006). However, the use of only simulation is limited as
+it only considers a pre-determined set of alternatives which may not be
+the real best solution.
+
+DES proves invaluable in healthcare systems for analyzing patient flow
+through hospitals or clinics, optimizing resource allocation, and
+evaluating the impact of different operational strategies. Financial
+institutions leverage DES to model transaction processing, simulate
+market behavior, or evaluate risk management strategies.
+
+DES is a way to model real-life events using statistical functions,
+typically for queues and resource usage with applications in health
+care, manufacturing, logistics and others (Wikipedia). The end goal is
+to arrive at key operational metrics such as resource usage and average
+wait times in order to evaluate and optimize various real-life
+configurations. The SimPy (SimPy.readthedocs) library provides support
+for describing and running DES models in Python.
+
+\textbf{2.4.3 Relevant Of DES to Solving Hospital Bed Allocation}
+
+Discrete Event Simulation (DES) plays a crucial role in addressing
+hospital bed allocation challenges, enabling healthcare administrators
+to model intricate patient flows, enhance bed utilization, and optimize
+resource distribution in dynamic and unpredictable settings (Vissers et
+al., 2005). The following outlines three significant ways in which DES
+is pertinent to this issue:
+
+1. Modeling Complex Patient Flow and Variability
+
+Hospitals receive patients from various departments (such as emergency,
+surgical, or maternity), each presenting unique treatment durations and
+resource requirements. The demand for beds varies according to patient
+admissions, treatments, discharges, and emergencies. Discrete Event
+Simulation assists hospitals in:
+
+Capturing variability: DES effectively models the unpredictability in
+patient arrival rates (e.g., emergencies) and treatment lengths,
+providing a more precise depiction of real-world conditions.
+
+Simulating patient journeys: The simulation can detail
+patients\textquotesingle{} transitions through different departments
+(for instance, from surgery to intensive care and subsequently to
+recovery) along with their respective bed needs.
+
+Analyzing flow bottlenecks: It identifies potential delays that patients
+may face due to inadequate beds, staff, or equipment, thereby
+facilitating the optimization of patient flow and minimizing waiting
+times.
+
+2. Optimization of Bed Allocation and Resource Utilization
+
+The allocation of hospital beds is affected by various elements,
+including patient type (emergency, scheduled surgery, etc.), duration of
+stay, and bed availability. DES can enhance the efficiency of bed
+allocation by:
+
+The use of discrete event simulation (DES) facilitates the exploration
+of different strategies for bed assignments within healthcare settings.
+For instance, it can model approaches that prioritize critical care beds
+for intensive care unit (ICU) patients or allocate beds specifically for
+planned surgical procedures. This enables healthcare administrators to
+identify methods that optimize resource use while maintaining a high
+standard of patient care.
+
+Additionally, hospitals can utilize DES to assess various scenarios,
+including an influx of emergency admissions or the impact of a flu
+epidemic, thereby ensuring that bed allocation strategies are resilient
+across a range of circumstances (Katsaliaki et al., 2011).
+
+\textbf{2.5} \textbf{Review of Previous Studies}
+
+Kim \emph{et al}., (2000) develop a simulation model to determined bed
+allocation within intensive care units. A significant consequence of the
+diminishing number of available beds is the rising incidence of
+boarders. Boarders refer to emergency patients who are either awaiting
+admission or are situated outside their appropriate medical treatment
+specialty ward due to a lack of available beds. ( McMurdo \emph{et al.,}
+2013).
+
+Reuille, (2004) proposed a centralized bed management system, referred
+to as the Bed Control Report, which relies on five Excel spreadsheets
+distributed across four departments. Information is entered into these
+spreadsheets by the personnel from the respective target
+departments.Szabo (2003) describes the Bed Tracking System, created by
+Tele Tracking Technologies, facilitates the bed placement process and
+consolidates information regarding bed status---such as beds that are
+released, undergoing maintenance, or available. This information is
+input into the system by hospital personnel, including administrative
+clerks, clinicians, and housekeepers, through the use of designated
+coded calls. A comparable methodology is outlined by Blair (2005), in
+which the Bed Central system, created by Medi Logistics, is employed to
+consolidate bed status information recorded by hospital personnel.
+
+The emergency care system is just one part of the broader healthcare
+delivery network and the larger social safety net. As a result, it is
+influenced by various external forces beyond its control. Emergency care
+providers and advocates have limited ability to impact factors such as
+the rising use of emergency departments (EDs) by uninsured patients, the
+aging population with increasing chronic conditions, staffing
+shortages---particularly among nurses and on-call specialists---and
+soaring malpractice insurance premiums, which increased by over 50
+percent between 2002 and 2003 (AMA, 2003).
+
+Sinreich and Marmor, (2005) used simulation models to replicate the
+behavior of a healthcare system, allowing them to assess its performance
+and analyze the impact of various scenarios.
+
+Research has highlighted the significance of managing emergency
+department (ED) occupancy as a critical component of healthcare quality.
+Additionally, investigations have indicated that fluctuations in
+admission rates are indicative of the variations in patient
+demographics, hospital resources, and healthcare policies, which in turn
+affect ED performance. The efficient distribution and management of
+resources, such as medical equipment and personnel, are essential for
+minimizing wait times and enhancing patient outcomes (Manning et al.,
+2023).
+
+Brenner et al. (2010) created a simulation model to analyze patient
+throughput in the emergency department by utilizing process and flow
+data. Their research involved exploring various hypothetical scenarios
+to pinpoint bottlenecks and ascertain the ideal quantity of human and
+equipment resources, which encompassed nurses, physicians, and radiology
+technology.
+
+In a comparable context, Konrad \emph{et al.} (2013) utilized discrete
+event simulation (DES) modeling to improve processes within a
+hospital\textquotesingle s emergency department. Their study analyzed 17
+distinct scenarios to evaluate the potential impacts of altering the
+flow-sharing process, considering variations in staffing and patient
+volume.
+
+Similarly, Tan \emph{et al}. (2013) skillfully adjusted the number of
+physicians based on both real-time and historical data concerning
+patient arrivals. They created a model and performed simulations of the
+emergency department operations, factoring in changing demand and the
+need for patient readmissions.
+
+\textbf{Table 2.1 Review of selected Studies}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0562}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1838}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2162}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3129}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2309}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{S/N}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Author and year}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tittle of paper}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Description}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Gaps}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{1} & Kashani \emph{et al}., 2024 & Optimizing emergency
+department resource allocation using discrete event simulation and
+machine learning techniques & The objective of this study was to employ
+data mining algorithms alongside simulation modeling to forecast the
+length of stay for patients in emergency departments, while also
+assessing various scenarios designed to enhance bed productivity. & Over
+reliance on classification rather than regression based model for
+accurately predicting LOS
+
+Insufficient correlation between predicted LOS and optimal resource
+utilization \\
+\textbf{2} & Maartje \emph{et al}., & Handbook of Healthcare Logistics:
+Bridging the gap between theory and practice & The objective was to
+enhance healthcare operations and applying research methodologies to
+optimize various health care logistics processes & \textbf{Inadequate
+emphasis on patient- centered approaches}
+
+Lack of integration between patient flow optimization in hospital
+department \\
+\textbf{3} & Moengin, P \emph{et al.,}
+
+(2014). & A Discrete-event Simulation Methodology to Optimize the Number
+of Beds in Hospital & The objective of this study is to improve bed
+occupancy rates, which hospitals target between 50\% and 80\% for
+optimal efficiency. The methodology used evaluates inpatient units,
+polyclinics, and emergency rooms, focusing on balancing bed utilization
+and reducing patient waiting times. & This study lacks integration with
+real-time data sources and dynamic patient flow adjustments that could
+enhance responsiveness in bed allocation. \\
+\textbf{4.} & Pujowidianto, N. A \emph{et al}.,
+
+(2016). & Constrained Optimization for Hospital Bed Allocation via
+Discrete Event Simulation with Nested Partitions &
+\begin{minipage}[t]{\linewidth}\raggedright
+The objective of this work is to optimize bed allocation while
+considering performance constraints such as bed occupancy rate,
+turn-around-time, and overflow frequency.\\
+The method used here was the Optimal Computing Budget Allocation for
+Constrained Optimization (OCBA-CO) combined with the Nested Partitions
+(NP) method.\\
+The model incorporates stochastic elements to simulate patient arrivals
+and service times, providing insights into efficient bed configurations
+for better resource utilization in hospitals.\strut
+\end{minipage} & The study highlights a need for further development in
+simulation models that incorporate real-time dynamic patient data and
+adaptive decision-making mechanisms. \\
+\end{longtable}
+
+\textbf{CHAPTER 3}
+
+\hypertarget{methodology}{%
+\section{METHODOLOGY}\label{methodology}}
+
+\hypertarget{introduction}{%
+\section{3.1 Introduction}\label{introduction}}
+
+Effective bed allocation in emergency clinics represents a vital
+component of hospital administration. Due to the unpredictable nature of
+patient admissions and the variability in treatment durations, it is
+crucial to optimize bed allocation to reduce patient wait times and
+enhance resource utilization. One approach to tackle this issue is
+through Discrete Event Simulation (DES), which serves as a robust tool
+for modeling intricate systems where events occur at designated times.
+SimPy, a framework for process-based discrete-event simulation, is
+particularly advantageous for this application.
+
+In this study, SimPy is employed to replicate the functioning of an
+emergency clinic, with a specific emphasis on the optimal distribution
+of beds. This simulation allows for the examination of various bed
+allocation strategies, while assessing performance indicators such as
+patient wait times, bed occupancy rates, and overall system throughput.
+
+\textbf{3.2 Materials \& Technologies}
+
+\begin{enumerate}
+\def\labelenumi{\Roman{enumi}.}
+\item
+  Python: This is the programming language for developing the project.
+  Python is a simple yet powerful programming language for artificial
+  intelligence project, web and desktop application projects.
+\item
+  SimPy: This is a publicly available Python library designed for the
+  simulation of discrete event systems. This tool will be utilized to
+  model patient flow, bed allocation, and resource utilization.~
+\item
+  Matploblib: This is a python language package or library for graphical
+  representation of data. It is majorly for plotting data and graphs.
+\item
+  Google Collab: This is an online python integrated development
+  environment (IDE) for running python codes. This is where the python
+  code was executed.~
+\item
+  Service Time Data: Patient service durations within the clinic (a
+  week).
+\item
+  Patient Arrival Data: Patient arrival times and the daily number of
+  arrivals at the emergency clinic (a week).~~
+\item
+  Bed Availability Data: The total count of beds accessible in the
+  emergency clinic.~~
+\item
+  Software Environment: A Python development environment PyCharm will be
+  used for optimization algorithms, coding and testing purposes
+  optimization algorithms.~
+\end{enumerate}
+
+\textbf{3.3~METHOD}
+
+Hospital emergency units around the world mostly use the
+FIRST-IN-FIRST-OUT method. This method does not take into consideration
+the criticality of the patient condition and the patient treatment time
+as beds are assigned based on first arrival.
+
+In the optimised method, the patient's critical state is taken into
+consideration as well as the treatment time.
+
+Patients in the optimise method are classified into critical and
+non-critical patients. Critical patients are given higher priority. Bed
+capacity is divided into two categories using a partition value or ratio
+(e.g 80-20): reserved (for majorly critical patients) and unreserved
+(for both critical and non-critical patients). Non critical patients can
+also be assigned reserved beds but it will depend on their treatment
+time, average treatment time and average arrival time.
+
+\textbf{3.3.1 Mathematical Variables and Parameters}
+
+\begin{quote}
+The mathematical notations used in this study include:
+\end{quote}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Index
+\end{enumerate}
+
+\begin{quote}
+I index of patient
+
+J index of bed spaces
+
+b. Decision Variable
+
+\(x_{ij} = \left\{ \begin{array}{r}
+1 \\
+0
+\end{array} \right.\ \ \) Binary patient bed assignment variable
+
+\[q_{i}(t) = number\ of\ patient\ of\ type\ I\ in\ the\ waiting\ queue\ at\ time\ t\]
+\end{quote}
+
+It indicate number of patient waiting to be assign a bed space
+
+Parameters
+
+\(A_{i}\) Arrival time of patient I; this indicate the time that patient
+arrive the emergency ward
+
+\(\lambda_{i}\) Arrival rate of patient I
+
+\(S_{i}\ \) Service time
+
+\(B_{j}\) Number of available bed in the ward
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Objective functions
+\end{enumerate}
+
+\(\theta_{i}\) Minimize patient waiting time
+
+\(\alpha_{j}\) Maximize bed utilization
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Constraints
+\end{enumerate}
+
+\(B_{j}\) Number of bed
+
+\(L_{i}\) Maximum Length of stay
+
+\textbf{3.3.2 Formulation of the Bed Allocation Problem}
+
+The clinic operates with a predetermined number of beds, and the
+objective is to distribute these beds in a manner that enhances the
+clinic\textquotesingle s overall performance. The goals are to:
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Reduce the average waiting time for patients.
+\item
+  Increase the utilization of beds.
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Decision Variable
+\end{enumerate}
+
+\(x_{ij} = \left\{ 1,\ if\ patient\ i\ is\ assigned\ to\ bed\ j,\ otherwise\ 0 \right.\ \ \)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Objective functions
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    FIFO patient i waiting time
+    (\(p_{i}) = p(i - 1) \times A_{t} - p(i - 1) \times A_{a} - A_{t} \times B_{c}\)
+  \end{enumerate}
+\end{enumerate}
+
+Where \(p(i - 1)\)is total treatment time for available patients before
+the current patient .
+
+\(p_{i}\ Current\ \ patient\).
+
+\(A_{t}\) Average treatment time.
+
+\(A_{a}\) Average arrival time~
+
+\(B_{c}\) Total bed count
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\item
+  For Optimised Method :
+\end{enumerate}
+
+Critical patients waiting time
+\((p_{i}) = p(i - 1) \times A_{t} - p(i - 1) \times A_{a} - A_{t} \times B_{c}((1 - R) \times B_{c}) \times A_{t}\)
+
+Where R is reserved capacity~
+
+Non critical patients waiting time
+\(\left( p_{i} \right) = p_{t} - A_{a} \times (B_{c} \times R)\)
+
+\(p_{t}\) Patient treatment time.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\item
+  Constraints
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Bed Capacity Constraint: Each bed is designated for the care of a
+  single patient at any moment:
+\end{enumerate}
+
+\[\sum_{i = 1}^{I}{x_{ij} \leq 1\ \forall j\  \in}\left\{ 1,2,3,\ldots\ldots..J \right\}\]
+
+This guarantees that each bed is exclusively allocated to one patient at
+a time.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Patient Assignment Constraint: Each patient must be allocated to a
+  single bed if they are not currently in the waiting queue.
+\end{enumerate}
+
+\[\sum_{j = 1}^{J}{x_{ij} \leq 1\ \forall i\  \in}\left\{ 1,2,3,\ldots\ldots..I \right\}\]
+
+This guarantees that every patient receives a bed as soon as it becomes
+available.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{2}
+\item
+  Bed Availability Constraint: The overall number of beds in the ward
+  must not surpass the designated bed capacity.
+\end{enumerate}
+
+\[\sum_{j = 1}^{J}{B_{j} = B_{total}}\]
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{3}
+\item
+  Length of Stay Constraint: The duration of stay for each patient must
+  not surpass the maximum permitted limit.
+\end{enumerate}
+
+\[S_{i} \leq L_{i}\ \forall i\  \in \left\{ 1,2,3,\ldots\ldots..I \right\}\]
+
+\textbf{3.3.3 Development of Solution Algorithm for the Bed Allocation
+Problem}
+
+The flowchart for the bed allocation problem is shown in Fig. 3.1 and
+Fig 3.2
+
+\includegraphics[width=5.256in,height=2.904in]{media/image1.png}
+
+Fig 3.1 Flow chart for first-in-first-out method
+
+Upon the initiation of the application, the system allocates beds to
+patients based on a first-come, first-served basis, without taking any
+other factors into account.
+
+\includegraphics[width=5.568in,height=4.176in]{media/image2.png}
+
+Fig 3.2 Flow chart of optimisation algorithm (priority \& treatment time
+based)
+
+When the application is launched, it continuously monitors for new
+patient arrivals. Upon a patient\textquotesingle s arrival, the system
+records the time and inputs the priority level along with the estimated
+treatment duration to assist with bed allocation. If the priority level
+is deemed high and there are available beds, the patient is quickly
+assigned a bed. If the priority level is not high but more than 20\% of
+beds are still available, the patient is given a bed space. In cases
+where the priority is low and bed availability is scarce, the system
+compares the patient\textquotesingle s treatment time to the difference
+between the average treatment duration and the average arrival time. If
+the patient\textquotesingle s treatment time is shorter than this
+difference, a bed is assigned; otherwise, the patient is added to a
+waiting list.
+
+\textbf{3.3.4 Model Application}
+
+The process involves implementing the developed solution algorithm
+within a theoretical emergency clinic setting. The objective is to
+demonstrate the model\textquotesingle s capability in enhancing bed
+allocation by simulating patient arrivals, treatment durations, and bed
+occupancy rates. The application consists of the following steps:
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Step 1
+\end{enumerate}
+
+Data: A random variable was employed to determine patient arrival times
+(2), patient waiting durations, the total number of beds (5), the number
+of patients (20), and the average treatment time (10), which serve as
+the parameters for model calibration.
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Step 2
+\end{enumerate}
+
+The simulation is conducted over a period of 1000 minutes utilizing the
+aforementioned parameters.
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\setcounter{enumi}{2}
+\item
+  Step 3
+\end{enumerate}
+
+The effectiveness of the bed allocation model is assessed through
+metrics such as average patient waiting time, maximum length of stay,
+and the total number of patients treated.
+
+\textbf{CHAPTER FOUR}
+
+\textbf{RESULT \& DISCUSSION}
+
+\textbf{4.1 Results}
+
+The input and output simulation results are shown in Table 4.1.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1232}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1746}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2212}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2638}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2172}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{PATIENT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ARRIVAL TIME(min)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{TREATMENT TIME (min)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{WAITING TIME (FIFO) (min)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{WAITING TIME}
+
+\textbf{(OPTIMIZE) (min)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 2 & 10 & 0 & 0 \\
+2 & 2 & 8 & 0 & 0 \\
+3 & 2 & 22 & 0 & 0 \\
+4 & 2 & 5 & 0 & 0 \\
+5 & 2 & 15 & 0 & 0 \\
+6 & 2 & 20 & 0 & 0 \\
+7 & 2 & 1 & 0 & 0 \\
+8 & 2 & 9 & 0 & 0 \\
+9 & 2 & 10 & 0 & 0 \\
+10 & 2 & 6 & 5 & 5 \\
+11 & 2 & 13 & 3 & 1 \\
+12 & 2 & 4 & 4 & 0 \\
+13 & 2 & 17 & 2 & 0 \\
+14 & 2 & 10 & 3 & 0 \\
+15 & 2 & 19 & 2 & 0 \\
+16 & 2 & 1 & 0 & 11.57 \\
+17 & 2 & 7 & 0 & 0 \\
+18 & 2 & 13 & 2 & 0 \\
+19 & 2 & 4 & 3 & 0 \\
+20 & 2 & 16 & 1 & 1 \\
+\end{longtable}
+
+\begin{itemize}
+\item
+  Maximum queue length for FIFO: 6 (consecutive non zero waiting time)
+\item
+  Maximum queue length for Optimisation method: 2 (consecutive non zero
+  waiting time)
+\item
+  Average patient waiting time for FIFO: 1.25 minutes
+\item
+  Average patient waiting time for Optimisation method: 0.99 minutes~
+\item
+  Number of patients that waited for FIFO: 9
+\item
+  Number of patients that waited for Optimised method: 4
+\item
+  To eliminate waiting time, the optimized method requires over 50\%
+  less beds compared to that of the FIFO method.
+\end{itemize}
+
+\includegraphics[width=5.3951in,height=3.86395in]{media/image3.png}
+
+\textbf{Fig 4.1 Result of patient waiting time plot for First in first
+out method}
+
+The above result is for the below input data
+
+Number of beds = 5
+
+Arrival rate = 2
+
+Treatment meantime = 10
+
+Numbers of patients = 20
+
+\includegraphics[width=5.03263in,height=3.79248in]{media/image4.png}
+
+Fig 4.2 Result of patient waiting time plot for optimisation method
+
+\textbf{4.2 Discussion}
+
+The results of the experiment involve a cohort of 20 patients who
+arrived concurrently at the emergency department. This setup facilitated
+a comparative evaluation of two bed allocation methodologies: the
+traditional First-In-First-Out (FIFO) system and a newly formulated
+optimization strategy. In the FIFO framework, patients were treated
+solely based on their order of arrival, disregarding the severity of
+their conditions or the duration of their required treatments. This
+approach resulted in prolonged wait times and an increased demand for
+bed occupancy. In contrast, the optimized strategy assessed the urgency
+of each patient\textquotesingle s condition, categorizing them as either
+critical or non-critical, and prioritized bed assignments accordingly.
+
+Regarding patient wait times, the optimization model demonstrated a
+marked enhancement, achieving an average wait time of merely 0.9 minutes
+per patient, in comparison to 1.25 minutes recorded in the FIFO model.
+This notable decrease underscores the optimized
+approach\textquotesingle s capacity to reduce delays by adapting to the
+specific needs of patients, particularly those in critical condition.
+Under the optimized framework, only 4 patients experienced wait times, a
+significant improvement over the 9 patients who faced delays in the FIFO
+system, thereby illustrating the model\textquotesingle s effectiveness
+in alleviating bottlenecks and facilitating faster bed access.
+
+Moreover, the optimized model necessitated a reduced number of beds to
+realize these favorable outcomes. The FIFO method required a greater bed
+count to manage patient flow efficiently, while the optimization
+strategy achieved similar, results with over 50\% fewer beds. This
+decrease in bed utilization signifies considerable resource conservation
+and enhanced operational efficiency, which are vital for emergency
+departments operating with constrained bed availability. The
+prioritization of critical patients within the optimized strategy
+further elevates the standard of care, ensuring that those with urgent
+needs receive prompt access to beds, a consideration absent in the FIFO
+system.
+
+\textbf{CHAPTER FIVE}
+
+\textbf{CONCLUSION AND RECOMMENDATION}
+
+\textbf{5.1 Conclusion}
+
+The application of Discrete Event Simulation in the allocation of beds
+within emergency departments has demonstrated significant efficacy in
+enhancing patient flow and reducing waiting times, as evidenced by this
+study. The refined strategy surpasses the conventional FIFO model,
+achieving a reduction in the average waiting time for patients by more
+than 20\% and decreasing the number of patients subjected to waiting
+times by half. By integrating patient prioritization and optimizing the
+distribution of beds, emergency departments can more effectively respond
+to patient demand and enhance the availability of critical care
+resources. This methodology also has the potential to mitigate the
+challenges associated with overcrowding, thereby improving patient
+outcomes and operational efficiency.
+
+\textbf{5.2 Recommendations}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Regularly Utilize DES and Simulation Tools}: Integration of
+  simulation software, such as SimPy, for ongoing assessment of bed
+  allocation methodologies. Frequent updates and simulations will allow
+  for adjustments in response to fluctuating patient influx and peak
+  times, thereby improving preparedness and resource management.
+\item
+  \textbf{Enhance Real-Time Bed Occupancy Monitoring}: Creating systems
+  for real-time tracking of bed occupancy to enable swift patient
+  discharge or transfer, thereby reducing delays in bed turnover.
+\item
+  \textbf{Foster Interdepartmental Collaboration}: Improve communication
+  among departments to effectively tackle bottlenecks in patient
+  transfers, particularly during peak periods or emergencies, thus
+  preventing delays stemming from sluggish internal processes.
+\item
+  \textbf{Establish Training Initiatives}: Offer training programs for
+  healthcare personnel on the application and interpretation of
+  simulation tools, empowering them to make well-informed decisions
+  regarding bed allocation and patient prioritization.
+\end{enumerate}
+
+\begin{quote}
+In summary this study explores the enhancement of bed allocation
+strategies in emergency departments by employing Discrete Event
+Simulation (DES) via the SimPy framework, to optimize the operational
+efficiency and patient care outcomes in settings characterized by high
+patient demand, as it allows for a responsive adjustment to patient
+volume and prioritization of urgent cases.
+\end{quote}
+
+\textbf{REFERENCES}
+
+Abubakar, A. M., Adamu, A., Abdulkadir, A., \& Abdulkadir, H. S. (2020).
+Discrete event simulation of clients flow in ante-natal clinic. (Asian
+Journal of Probability and Statistics), 6, 63--78.
+https://doi.org/10.9734/ajpas/2020/v6i230159
+
+Agenas (National Agency for Health Care Services). (2012). Monitor
+special issue on the emergencysystem. Roma. {[}Online{]}. Available:
+http://www.agenas.it/pubblicazioni/monitor-rivista-agenas
+
+Alavi-Moghaddam, M., Forouzanfar, R., Alamdari, S., Shahrami, A.,
+Kariman, H., \& Amini, A., et al. (2012). Application of queuing
+analytic theory to decrease waiting times in emergency department: Does
+it make sense? (Archives of Trauma Research), 1, 101-107.
+
+Aleida, B., Ugarph, E., Levi, R., Zenteno, A. C., Daily, B. J., Orcutt,
+B., \& Dunn, P. F. (2018). Just-in-time bed assignment improves surgical
+patient flow.
+
+Asplin, B. R., \& Magid, D. J. (2007). If you want to fix crowding,
+start by fixing your hospital. (Annals of Emergency Medicine), 49,
+273--274. https://doi.org/10.1016/j.annemergmed.2007.01.010
+
+Asplin, B. R., Magid, D. J., Rhodes, K. V., Solberg, L. I., Lurie, N.,
+\& Camargo, C. A., Jr. (2003). A conceptual model of emergency
+department crowding. (Annals of Emergency Medicine), 42, 173--180.
+https://doi.org/10.1067/mem.2003.302
+
+Babatunde, A. O., Aborode, A. T., \& Agboola, P. (2020). Implications of
+COVID-19 on the healthcare infrastructural development in Nigeria.
+(Jundishapur Journal of Health Sciences), 12(4), e112934.
+
+Babatunde, P. A., Kroeger, A., \& Airiohuodion, P. E. (2019). Needs
+assessment of emergency medical and rescue services in Abuja/Nigeria and
+environs. (BMC Emergency Medicine), 19(78).
+
+Blom, M. C., Erwander, K., Gustafsson, L., Landinolsson, M., Jonsson,
+F., \& Ivarsson, K. (2015). The probability of readmission within 30
+days of hospital discharge is positively associated with inpatient bed
+occupancy at discharge--A retrospective cohort study. (BMC Emergency
+Medicine, 15)(37), 1--6.
+
+Brailsford, S. C., Harper, P. R., Patel, B., \& Pitt, M. (2009). An
+analysis of the academic literature on simulation and modeling in health
+care. (Journal of Simulation), 3(3), 130-140.
+https://doi.org/10.1057/jos.2009.19
+
+Brailsford, S., \& Hilton, N. (2001). A comparison of discrete event
+simulation and system dynamics for modelling health care systems.
+Proceedings of ORAHS 2000, 1, 18--39.
+https://doi.org/10.1504/IJBIS.2010.034001
+
+Brenner, S., Zeng, Z., Liu, Y., Wang, J., Li, J., \& Howard, P. K.
+(2010). Modeling and analysis of the emergency department at University
+of Kentucky Chandler Hospital using simulations. Journal of Emergency
+Nursing, 36(4), 303--310. https://doi.org/10.1016/j.jen.2009.07.018
+
+Cannoodt, L., Mock, C., \& Bucagu, M. (2012). Identifying barriers to
+emergency care services. (International Journal of Health Planning and
+Management, 27)(4), e104--e120.
+
+Chahal, K., Eldabi, T., \& Young, T. (2013). A conceptual framework for
+hybrid system dynamics and discrete event simulation for healthcare.
+(Journal of Enterprise Information Management), 26, 50--74.
+https://doi.org/10.1108/17410391311289541
+
+Dinkelbach, A., Monti, A., Razik, L., Mirz, M., \& Benigni, A. (2022).
+Plate-based generation of programming language-specific code for smart
+grid modelling compliant with CIM and CGMES.
+
+Dehghanimohammadabadi, M., \& Keyser, T. K. (2017). Intelligent
+simulation: Integration of SIMIO and MATLAB to deploy decision support
+systems to simulation environment. (Simulation Modelling Practice and
+Theory), 71, 45--60. https://doi.org/10.1016/j.simpat.2016.08.007
+
+Fajobi, M. O., Awoyemi, E. A., \& Onawumi, A. S. (2016). Ergonomic
+evaluation of hospital bed design and anthropometric characterization of
+adult patients in Nigeria. (International Journal of Scientific
+Engineering Research, 7)(8), 640--651.
+
+Fitzgerald, G., Tolo, G. S., Bosley, E., \& Rego, J. (2012). Emergency
+health services: Demand \& service delivery models - Monograph 2:
+Queensland EHS users' profile.
+
+Fu, M. C. (2002). Optimization for simulation: Theory vs. practice.
+(INFORMS Journal on Computing), 14(3), 192--215.
+
+Gordon, J. A., Billings, J., Asplin, B. R., \& Rhodes, K. V. (2001).
+Safety net research in emergency medicine: Proceedings of the Academic
+Emergency Medicine Consensus Conference on ``The Unraveling Safety
+Net''. Academic Emergency Medicine, 8, 1024-1029.
+https://doi.org/10.1111/j.1553-2712.2001.tb01241.x
+
+Goldman, J., Knappenberger, A. H., \& Eller, J. C. (1968). Evaluating
+bed allocation policy with computer simulation. Health Services
+Research, 3(2), 119--129.
+
+Gunal, M. M. (2012). A guide for building hospital simulation models.
+Health Systems, 1, 17--25. https://doi.org/10.1057/hs.2012.8
+
+Hajjarsaraei, H., Shirazi, B., \& Rezaeian, J. (2018). Scenario-based
+analysis of fast track strategy optimization on emergency department
+using integrated safety simulation. (Safety Science), 107, 9--21.
+https://doi.org/10.1016/j.ssci.2018.03.025
+
+Health Foundation. (2013). Improving patient flow across organisations
+and pathways. {[}Online{]}. Available:
+http://www.health.org.uk/public/cms/75/76/313/4196/Improving\%20patient\%20flow.pdf?realName=TxPs1T.pdf
+
+Kim, S.-C., \& Horowitz, I. (2002). Scheduling hospital services: The
+efficacy of elective-surgery quotas. Omega, 30, 335--346.
+
+Kim, S.-C., et al. (2000). Flexible bed allocation and performance in
+the intensive care unit. Journal of Operations Management, 18, 427--443.
+
+Konrad, R., DeSotto, K., Grocela, A., McAuley, P., Wang, J., \& Lyons,
+J. (2013). Modeling the impact of changing patient flow processes in an
+emergency department: Insights from a computer simulation study.
+Operations Research for Health Care, 2(4), 66--74.
+
+Landa, P., Sonnessa, M., Tànfani, E., \& Testi, A. (2018).
+Multiobjective bed management considering emergency and elective patient
+flows. International Transactions in Operational Research, 25, 91--110.
+https://doi.org/10.1111/itor.12360
+
+Lenin, R. B., Lowery, C. L., Hitt, W. C., Manning, N. A., Lowery, P., \&
+Eswaran, H. (2015). Optimizing appointment template and number of staff
+of an OB/GYN clinic---Micro and macro simulation analyses. BMC Health
+Services Research, 15, 387. https://doi.org/10.1186/s12913-015-1007-9
+
+Library.fiveable.me/key-terms/optimization-systems/bed-allocation
+
+Mac, P. A., \& Kroeger, A. (2019). The probability of readmission within
+30 days of hospital discharge is positively associated with inpatient
+bed occupancy at discharge. BMC Emergency Medicine, 15(37), 1--6.
+
+Manning, L., \& Islam, M. S. (2023). A systematic review to identify the
+challenges to achieving effective patient flow in public hospitals.
+International Journal of Health Planning and Management, 38(3),
+805--828. {[}PubMed{]}
+
+Marshall, D. A., Burgos-Liz, L., Ijzerman, M. J., Osgood, N. D., Padula,
+W. V., Higashi, M. K., Wong, P. K., Pasupathy, K. S., \& Crown, W.
+(2015). Applying dynamic simulation modeling methods in health care
+delivery research---The SIMULATE checklist: Report of the ISPOR
+simulation modeling emerging good practices task force. Value in Health,
+18, 5--16. https://doi.org/10.1016/j.jval.2014.12.001
+
+Nnamdi, N. (2017). Improving care \& response in Nigeria. Journal of
+Emergency Medical Services, 6.
+
+Peter, J. H., Hulshof, N. K., Boucherie, R. J., Hans, E. W., \& Bakker,
+P. J. M. (2012). Taxonomic classification of planning decisions in
+health care: A structured review of the state of the art in OR/MS.
+Health Systems, 1(2), 129--175. https://doi.org/10.1057/hs.2012.18
+
+Philips, H., Remmen, R., De Paepe, P., Buylaert, W., \& Van Royen, P.
+(2010). Out of hours care: A profile analysis of patients attending the
+emergency department and the general practitioner on call. BMC Family
+Practice, 11, 88. https://doi.org/10.1186/1471-2296-11-88
+
+Pollaris, G., \& Sabbe, M. (2016). Reverse triage: More than just
+another method. European Journal of Emergency Medicine, 23(4), 240--247.
+\url{https://doi.org/10.1097/mej.0000000000000339}
+
+Qureshi, S. M., Purdy, N., Mohani, A., \& Neumann, W. P. (2019).
+Predicting the effect of nurse--patient ratio on nurse workload and care
+quality using discrete event simulation. Journal of Nursing Management.
+
+Raphael, J., Helou, J., Pritchard, K. I., \& Naimark, D. M. (2017).
+Palbociclib in hormone receptor positive advanced breast cancer: A
+cost-utility analysis. European Journal of Cancer, 85, 146--154.
+https://doi.org/10.1016/j.ejca.2017.08.018
+
+Ramwadhdoebe, S., Buskens, E., Sakkers, R. J. B., \& Stahl, J. E.
+(2009). A tutorial on discrete-event simulation for health policy design
+and decision making: Optimizing pediatric ultrasound screening for hip
+dysplasia as an illustration. Health Policy, 93(2--3), 143--150.
+https://doi.org/10.1016/j.healthpol.2009.07.007
+
+Reuille, R. (2004). Bed Control Report: A computer-based system to track
+patient admissions delayed or rescheduled due to a bed shortage. Journal
+of Nursing Administration, 34(12), 539--542.
+
+Schneider, S. M., Gallery, M. E., Schafermeyer, R., \& Zwemer, F. L.
+(2003). Emergency department crowding: A point in time. Annals of
+Emergency Medicine, 42(2), 167--172.
+https://doi.org/10.1016/j.annemergmed.2003.05.002
+
+Simpy. (n.d.). SimPy documentation.
+https://simpy.readthedocs.io/en/latest/
+
+Sprivulis, P. C., Da Silva, J., Jacobs, I. G., Jelinek, G. A., \&
+Frazer, A. R. L. (2006). The association between hospital overcrowding
+and mortality among patients admitted via Western Australian emergency
+departments. Medical Journal of Australia, 184(5), 208--212.
+https://doi.org/10.5694/j.1326-5377.2006.tb00114.x
+
+Tan, K. W., Tan, W. H., \& Lau, H. C. (2013). Improving patient
+length-of-stay in emergency department through dynamic resource
+allocation policies. In 2013 IEEE International Conference on Automation
+Science and Engineering (CASE) (pp. 984--989). IEEE.
+
+Thorwarth, M., Rashwan, W., \& Arisha, A. (2016). An analytical
+representation of flexible resource allocation in hospitals. Flexible
+Services and Manufacturing Journal, 28(1--2), 148--165.
+https://doi.org/10.1007/s10696-015-9216-4
+
+Venkatesh, A. K., Dai, Y., Ross, J. S., Schuur, J. D., Capp, R., \&
+Krumholz, H. M. (2015). Variation in US hospital emergency department
+admission rates by clinical condition. Medical Care, 53(3), 237--244.
+https://doi.org/10.1097/mlr.0000000000000300
+
+Vissers, J., \& Beech, R. (2005). Health operations management: Patient
+flow logistics in health care. Routledge.
+
+Zhang, X. (2018). Application of discrete event simulation in health
+care: A systematic review. BMC Health Services Research, 18, 687.
+https://doi.org/10.1186/s12913-018-3456-4
+
+World Bank. (2020). Hospital beds {[}per 1,000 people{]} -- Nigeria.
+Available at: \url{https://data.worldbank.org/indicator/SH.MED.BEDS.ZS}
+
+\textbf{APPENDIX}
+
+Code for FIFO
+
+import simpy
+
+import random
+
+import numpy as np
+
+\#from deap import base, creator, tools, algorithms
+
+import matplotlib.pyplot as plt
+
+\# Define the EmergencyUnit class
+
+class EmergencyUnit:
+
+def \_init\_(self, env, num\_beds):
+
+self.env = env
+
+self.beds = simpy.Resource(env, capacity=num\_beds)
+
+self.treatment\_time = {[}10,8,22,5,15,20,1,9,10,6,13,4,17,10, 19, 1, 7,
+13,4,16{]}
+
+self.arrival\_time = {[}2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2{]}
+
+self.waiting\_times = {[}{]}
+
+self.deferred\_patients = 0
+
+def patient(self, patient\_id, treatment\_duration):
+
+arrival\_time = self.env.now
+
+\#bed\_available = 1 if self.beds.count \textless{} self.beds.capacity
+else 0
+
+print(f"Beds count: \{self.beds.count\}")
+
+\#if bed\_available: \# Admit if bed available or patient is priority
+
+with self.beds.request() as request:
+
+yield request
+
+waiting\_time = self.env.now - arrival\_time
+
+self.waiting\_times.append(waiting\_time)
+
+if waiting\_time \textgreater{} 0 :
+
+self.deferred\_patients += 1
+
+\# Simulate treatment time
+
+yield self.env.timeout(treatment\_duration)
+
+\#else:
+
+\#self.deferred\_patients += 1
+
+def run(self, arrival\_rate, treatment\_time\_mean, num\_patients):
+
+for i in range(num\_patients):
+
+\#priority = random.choice({[}0, 1{]}) \# Binary flag: 1 for high
+priority, 0 for low
+
+\#treatment\_duration = random.expovariate(1.0 / treatment\_time\_mean)
+
+arrr = random.expovariate(1.0 / arrival\_rate)
+
+yield self.env.timeout(self.arrival\_time{[}i{]})
+
+print(f"duration \{i\}: \{self.env.now\}:
+\{self.treatment\_time{[}i{]}\}")
+
+self.env.process(self.patient(i, self.treatment\_time{[}i{]}))
+
+def get\_stats(self):
+
+print(f"Patients waiting time: \{self.waiting\_times\}")
+
+plt.plot(self.waiting\_times)
+
+avg\_waiting\_time = sum(self.waiting\_times) / len(self.waiting\_times)
+if self.waiting\_times else 0
+
+return \{
+
+\textquotesingle avg\_waiting\_time\textquotesingle: avg\_waiting\_time,
+
+\textquotesingle deferred\_patients\textquotesingle:
+self.deferred\_patients
+
+\}
+
+\# Define simulation wrapper
+
+def simulate\_bed\_allocation(num\_beds, arrival\_rate,
+treatment\_time\_mean, num\_patients, simulation\_time):
+
+env = simpy.Environment()
+
+emergency\_unit = EmergencyUnit(env, num\_beds)
+
+env.process(emergency\_unit.run(arrival\_rate, treatment\_time\_mean,
+num\_patients))
+
+env.run(until=simulation\_time)
+
+return emergency\_unit.get\_stats()
+
+\# Run a quick test of the simulation
+
+\#if name == "main":
+
+num\_beds = 5
+
+arrival\_rate = 5
+
+treatment\_time\_mean = 10
+
+num\_patients = 20
+
+simulation\_time = 100
+
+stats = simulate\_bed\_allocation(num\_beds, arrival\_rate,
+treatment\_time\_mean, num\_patients, simulation\_time)
+
+print(f"Average waiting time:
+\{stats{[}\textquotesingle avg\_waiting\_time\textquotesingle{]}\}")
+
+print(f"Number of patients that waited:
+\{stats{[}\textquotesingle deferred\_patients\textquotesingle{]}\}")
+
+CODE FOR OPTIMIZATION
+
+import simpy
+
+import random
+
+import numpy as np
+
+\#from deap import base, creator, tools, algorithms
+
+import matplotlib.pyplot as plt
+
+\# Define the EmergencyUnit class
+
+class EmergencyUnit:
+
+def \_init\_(self, env, num\_beds):
+
+self.env = env
+
+self.beds = simpy.Resource(env, capacity=num\_beds)
+
+self.waiting\_times = {[}{]}
+
+self.deferred\_patients = 0
+
+self.treatment\_time = {[}10,8,22,5,15,20,1,9,10,6,13,4,17,10, 19, 1, 7,
+13,4,16{]}
+
+self.arrival\_time = {[}2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2{]}
+
+self.mean\_treatment\_time = 0
+
+self.mean\_arrival\_time = 0
+
+self.patient\_count = 0
+
+def patient(self, patient\_id, priority, treatment\_duration):
+
+arrival\_time = self.env.now
+
+bed\_available = 1 if self.beds.count \textless{} self.beds.capacity
+else 0
+
+print(f"beds: \{self.beds.count\}")
+
+if priority == 0 and self.beds.count \textgreater{} (self.beds.capacity
+0.8) and treatment\_duration \textgreater{} (self.mean\_treatment\_time
+- self.mean\_arrival\_time):
+
+yield self.env.timeout(self.mean\_treatment\_time -
+self.mean\_arrival\_time)
+
+if priority == 1 or self.beds.count \textless{} (self.beds.capacity 0.8)
+or treatment\_duration \textless{} (self.mean\_treatment\_time -
+self.mean\_arrival\_time): \# Admit if bed available or patient is
+priority
+
+with self.beds.request() as request:
+
+yield request
+
+waiting\_time = self.env.now - arrival\_time
+
+self.waiting\_times.append(waiting\_time)
+
+if waiting\_time \textgreater{} 0 :
+
+self.deferred\_patients += 1
+
+\# Simulate treatment time
+
+yield self.env.timeout(treatment\_duration)
+
+self.mean\_treatment\_time = ((self.mean\_treatment\_time
+self.patient\_count) -
+self.treatment\_time{[}patient\_id{]})/(self.patient\_count - 1)
+
+self.mean\_arrival\_time =
+((self.mean\_arrival\_timeself.patient\_count) -
+self.arrival\_time{[}patient\_id{]})/(self.patient\_count - 1)
+
+self.patient\_count -= 1
+
+def run(self, arrival\_rate, treatment\_time\_mean, num\_patients):
+
+for i in range(num\_patients):
+
+priority = random.choice({[}0, 1{]}) \# Binary flag: 1 for high
+priority, 0 for low
+
+\#treatment\_duration = random.expovariate(1.0 / treatment\_time\_mean)
+
+\#arrr = random.expovariate(1.0 / arrival\_rate)
+
+yield self.env.timeout(self.arrival\_time{[}i{]})
+
+self.mean\_treatment\_time = ((self.mean\_treatment\_time
+self.patient\_count) + self.treatment\_time{[}i{]})/(self.patient\_count
++ 1)
+
+self.mean\_arrival\_time =
+((self.mean\_arrival\_timeself.patient\_count) +
+self.arrival\_time{[}i{]})/(self.patient\_count + 1)
+
+self.patient\_count += 1
+
+print(f"duration \{i\}: \{priority\}: \{self.env.now\}:
+\{self.treatment\_time{[}i{]}\}: \{self.arrival\_time{[}i{]}\}")
+
+self.env.process(self.patient(i, priority, self.treatment\_time{[}i{]}))
+
+def get\_stats(self):
+
+print(self.waiting\_times)
+
+plt.plot(self.waiting\_times)
+
+avg\_waiting\_time = sum(self.waiting\_times) / len(self.waiting\_times)
+if self.waiting\_times else 0
+
+return \{
+
+\textquotesingle avg\_waiting\_time\textquotesingle: avg\_waiting\_time,
+
+\textquotesingle deferred\_patients\textquotesingle:
+self.deferred\_patients
+
+\}
+
+\# Define simulation wrapper
+
+def simulate\_bed\_allocation(num\_beds, arrival\_rate,
+treatment\_time\_mean, num\_patients, simulation\_time):
+
+env = simpy.Environment()
+
+emergency\_unit = EmergencyUnit(env, num\_beds)
+
+env.process(emergency\_unit.run(arrival\_rate, treatment\_time\_mean,
+num\_patients))
+
+env.run(until=simulation\_time)
+
+return emergency\_unit.get\_stats()
+
+\# Run a quick test of the simulation
+
+\#if name == "main":
+
+num\_beds = 5
+
+arrival\_rate = 5
+
+treatment\_time\_mean = 10
+
+num\_patients = 20
+
+simulation\_time = 1000
+
+stats = simulate\_bed\_allocation(num\_beds, arrival\_rate,
+treatment\_time\_mean, num\_patients, simulation\_time)
+
+print(f"Average waiting time:
+\{stats{[}\textquotesingle avg\_waiting\_time\textquotesingle{]}\}")
+
+print(f"Number of patients that waited:
+\{stats{[}\textquotesingle deferred\_patients\textquotesingle{]}\}")
