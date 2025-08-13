@@ -1,0 +1,11 @@
+Scenario,Strategy,Patients_Processed,Avg_Wait_Time_min,Bed_Utilization_%,Inter_Arrival_min
+Low demand period,FIFO,7,0.0,0.0,180
+Low demand period,Optimized,9,0.0,0.0,180
+Moderate demand period,FIFO,22,0.0,0.0,90
+Moderate demand period,Optimized,18,0.0,0.0,90
+High demand period,FIFO,32,0.0,0.0,45
+High demand period,Optimized,27,0.0,0.0,45
+Peak demand period,FIFO,52,0.0,0.0,30
+Peak demand period,Optimized,45,37.4,0.0,30
+Crisis demand period,FIFO,65,0.0,0.0,20
+Crisis demand period,Optimized,43,0.0,0.0,20

@@ -3,8 +3,8 @@ EMERGENCY DEPARTMENT SIMULATION RESULTS COMPARISON
 
 Metric                         FIFO            Optimized       Improvement    
 ---------------------------------------------------------------------------
-Total Patients                 9               3               N/A            
-Treated Patients               9               3               N/A            
+Total Patients                 4               6               N/A            
+Treated Patients               4               6               N/A            
 Rejected Patients              0               0               N/A            
 Rejection Rate                 0.0%            0.0%            N/A            
 Avg Waiting Time               0.0 min         0.0 min         N/A            

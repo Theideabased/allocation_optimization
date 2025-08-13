@@ -1,9 +1,9 @@
 hospital_name,state,region,type,total_capacity,ed_beds,icu_beds,operating_theaters,ambulances,doctors,nurses,has_ct_scan,has_mri,power_backup,water_backup
-Lagos University Teaching Hospital (LUTH),Lagos,South-West,Teaching Hospital,850,40,42,17,6,127,510,True,True,True,True
+Lagos University Teaching Hospital (LUTH),Lagos,South-West,Teaching Hospital,850,40,42,17,2,127,510,True,True,True,True
 University College Hospital (UCH),Oyo,South-West,Teaching Hospital,650,35,32,13,7,97,390,True,True,True,True
-Ahmadu Bello University Teaching Hospital,Kaduna,North-West,Teaching Hospital,500,30,25,10,2,75,300,True,True,True,True
+Ahmadu Bello University Teaching Hospital,Kaduna,North-West,Teaching Hospital,500,30,25,10,7,75,300,True,True,True,True
 University of Nigeria Teaching Hospital,Enugu,South-East,Teaching Hospital,550,32,27,11,2,82,330,True,True,True,True
-University of Maiduguri Teaching Hospital,Borno,North-East,Teaching Hospital,400,25,20,8,3,60,240,True,True,True,True
-Federal Medical Centre Abuja,FCT,North-Central,Federal Medical Centre,300,28,15,6,2,45,180,True,False,True,True
+University of Maiduguri Teaching Hospital,Borno,North-East,Teaching Hospital,400,25,20,8,5,60,240,True,True,True,True
+Federal Medical Centre Abuja,FCT,North-Central,Federal Medical Centre,300,28,15,6,4,45,180,True,False,True,True
 Lagos State University Teaching Hospital,Lagos,South-West,State Teaching Hospital,750,38,37,15,3,112,450,True,False,True,True
-National Hospital Abuja,FCT,North-Central,National Hospital,400,30,20,8,6,60,240,True,False,True,True
+National Hospital Abuja,FCT,North-Central,National Hospital,400,30,20,8,4,60,240,True,False,True,True

@@ -1,0 +1,5 @@
+Demand_Level,Throughput_Improvement_%,Wait_Time_Reduction_min,Utilization_Gain_%,FIFO_Patients,Optimized_Patients
+Moderate demand period,-18.2,0.0,0.0,22,18
+High demand period,-15.6,0.0,0.0,32,27
+Peak demand period,-13.5,-37.4,0.0,52,45
+Crisis demand period,-33.8,0.0,0.0,65,43

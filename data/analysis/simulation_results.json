@@ -3,109 +3,49 @@
     "patients": [
       {
         "id": 0,
-        "arrival_time": 319.75844143320234,
+        "arrival_time": 62.83953509890749,
         "acuity": "3",
-        "treatment_time": 10,
+        "treatment_time": 36,
         "is_critical": false,
-        "wait_start": 319.75844143320234,
-        "treatment_start": 319.75844143320234,
-        "departure_time": 329.75844143320234,
+        "wait_start": 62.83953509890749,
+        "treatment_start": 62.83953509890749,
+        "departure_time": 98.83953509890749,
         "waiting_time": 0.0,
         "rejected": false
       },
       {
         "id": 1,
-        "arrival_time": 544.9508075889125,
-        "acuity": "5",
-        "treatment_time": 10,
+        "arrival_time": 976.574055737431,
+        "acuity": "4",
+        "treatment_time": 33,
         "is_critical": false,
-        "wait_start": 544.9508075889125,
-        "treatment_start": 544.9508075889125,
-        "departure_time": 554.9508075889125,
+        "wait_start": 976.574055737431,
+        "treatment_start": 976.574055737431,
+        "departure_time": 1009.574055737431,
         "waiting_time": 0.0,
         "rejected": false
       },
       {
         "id": 2,
-        "arrival_time": 614.2267651405398,
-        "acuity": "2",
-        "treatment_time": 59,
-        "is_critical": true,
-        "wait_start": 614.2267651405398,
-        "treatment_start": 614.2267651405398,
-        "departure_time": 673.2267651405398,
+        "arrival_time": 1116.2656175574718,
+        "acuity": "4",
+        "treatment_time": 29,
+        "is_critical": false,
+        "wait_start": 1116.2656175574718,
+        "treatment_start": 1116.2656175574718,
+        "departure_time": 1145.2656175574718,
         "waiting_time": 0.0,
         "rejected": false
       },
       {
         "id": 3,
-        "arrival_time": 697.564938748529,
-        "acuity": "3",
-        "treatment_time": 20,
-        "is_critical": false,
-        "wait_start": 697.564938748529,
-        "treatment_start": 697.564938748529,
-        "departure_time": 717.564938748529,
-        "waiting_time": 0.0,
-        "rejected": false
-      },
-      {
-        "id": 4,
-        "arrival_time": 699.8429161969858,
+        "arrival_time": 1192.918455341393,
         "acuity": "2",
-        "treatment_time": 68,
+        "treatment_time": 38,
         "is_critical": true,
-        "wait_start": 699.8429161969858,
-        "treatment_start": 699.8429161969858,
-        "departure_time": 767.8429161969858,
-        "waiting_time": 0.0,
-        "rejected": false
-      },
-      {
-        "id": 5,
-        "arrival_time": 1084.291912732353,
-        "acuity": "2",
-        "treatment_time": 51,
-        "is_critical": true,
-        "wait_start": 1084.291912732353,
-        "treatment_start": 1084.291912732353,
-        "departure_time": 1135.291912732353,
-        "waiting_time": 0.0,
-        "rejected": false
-      },
-      {
-        "id": 6,
-        "arrival_time": 1153.6685859758295,
-        "acuity": "4",
-        "treatment_time": 33,
-        "is_critical": false,
-        "wait_start": 1153.6685859758295,
-        "treatment_start": 1153.6685859758295,
-        "departure_time": 1186.6685859758295,
-        "waiting_time": 0.0,
-        "rejected": false
-      },
-      {
-        "id": 8,
-        "arrival_time": 1309.9390496815913,
-        "acuity": "5",
-        "treatment_time": 15,
-        "is_critical": false,
-        "wait_start": 1309.9390496815913,
-        "treatment_start": 1309.9390496815913,
-        "departure_time": 1324.9390496815913,
-        "waiting_time": 0.0,
-        "rejected": false
-      },
-      {
-        "id": 7,
-        "arrival_time": 1300.8966594690794,
-        "acuity": "5",
-        "treatment_time": 26,
-        "is_critical": false,
-        "wait_start": 1300.8966594690794,
-        "treatment_start": 1300.8966594690794,
-        "departure_time": 1326.8966594690794,
+        "wait_start": 1192.918455341393,
+        "treatment_start": 1192.918455341393,
+        "departure_time": 1230.918455341393,
         "waiting_time": 0.0,
         "rejected": false
       }
@@ -114,57 +54,32 @@
       0.0,
       0.0,
       0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
       0.0
     ],
     "queue_lengths": [
       {
-        "time": 319.75844143320234,
+        "time": 62.83953509890749,
         "length": 0
       },
       {
-        "time": 544.9508075889125,
+        "time": 976.574055737431,
         "length": 0
       },
       {
-        "time": 614.2267651405398,
+        "time": 1116.2656175574718,
         "length": 0
       },
       {
-        "time": 697.564938748529,
-        "length": 0
-      },
-      {
-        "time": 699.8429161969858,
-        "length": 0
-      },
-      {
-        "time": 1084.291912732353,
-        "length": 0
-      },
-      {
-        "time": 1153.6685859758295,
-        "length": 0
-      },
-      {
-        "time": 1300.8966594690794,
-        "length": 0
-      },
-      {
-        "time": 1309.9390496815913,
+        "time": 1192.918455341393,
         "length": 0
       }
     ],
     "bed_utilization": [],
     "rejected_patients": 0,
-    "total_patients": 9,
+    "total_patients": 4,
     "stats": {
-      "total_patients": 9,
-      "treated_patients": 9,
+      "total_patients": 4,
+      "treated_patients": 4,
       "rejected_patients": 0,
       "rejection_rate": 0.0,
       "average_waiting_time": 0.0,
@@ -178,37 +93,73 @@
     "patients": [
       {
         "id": 0,
-        "arrival_time": 20.56121511010729,
+        "arrival_time": 195.18515376988344,
         "acuity": "4",
         "treatment_time": 10,
         "is_critical": false,
-        "wait_start": 20.56121511010729,
-        "treatment_start": 20.56121511010729,
-        "departure_time": 30.56121511010729,
+        "wait_start": 195.18515376988344,
+        "treatment_start": 195.18515376988344,
+        "departure_time": 205.18515376988344,
         "waiting_time": 0.0,
         "rejected": false
       },
       {
         "id": 1,
-        "arrival_time": 223.17418357366,
-        "acuity": "3",
-        "treatment_time": 30,
+        "arrival_time": 300.43129392899226,
+        "acuity": "4",
+        "treatment_time": 11,
         "is_critical": false,
-        "wait_start": 223.17418357366,
-        "treatment_start": 223.17418357366,
-        "departure_time": 253.17418357366,
+        "wait_start": 300.43129392899226,
+        "treatment_start": 300.43129392899226,
+        "departure_time": 311.43129392899226,
         "waiting_time": 0.0,
         "rejected": false
       },
       {
         "id": 2,
-        "arrival_time": 1366.4144105007147,
-        "acuity": "4",
-        "treatment_time": 10,
+        "arrival_time": 375.07351962910946,
+        "acuity": "5",
+        "treatment_time": 31,
         "is_critical": false,
-        "wait_start": 1366.4144105007147,
-        "treatment_start": 1366.4144105007147,
-        "departure_time": 1376.4144105007147,
+        "wait_start": 375.07351962910946,
+        "treatment_start": 375.07351962910946,
+        "departure_time": 406.07351962910946,
+        "waiting_time": 0.0,
+        "rejected": false
+      },
+      {
+        "id": 3,
+        "arrival_time": 690.2186020607642,
+        "acuity": "3",
+        "treatment_time": 15,
+        "is_critical": false,
+        "wait_start": 690.2186020607642,
+        "treatment_start": 690.2186020607642,
+        "departure_time": 705.2186020607642,
+        "waiting_time": 0.0,
+        "rejected": false
+      },
+      {
+        "id": 4,
+        "arrival_time": 1054.8426694330137,
+        "acuity": "5",
+        "treatment_time": 13,
+        "is_critical": false,
+        "wait_start": 1054.8426694330137,
+        "treatment_start": 1054.8426694330137,
+        "departure_time": 1067.8426694330137,
+        "waiting_time": 0.0,
+        "rejected": false
+      },
+      {
+        "id": 5,
+        "arrival_time": 1298.2653319441517,
+        "acuity": "4",
+        "treatment_time": 12,
+        "is_critical": false,
+        "wait_start": 1298.2653319441517,
+        "treatment_start": 1298.2653319441517,
+        "departure_time": 1310.2653319441517,
         "waiting_time": 0.0,
         "rejected": false
       }
@@ -216,28 +167,43 @@
     "waiting_times": [
       0.0,
       0.0,
+      0.0,
+      0.0,
+      0.0,
       0.0
     ],
     "queue_lengths": [
       {
-        "time": 20.56121511010729,
+        "time": 195.18515376988344,
         "length": 0
       },
       {
-        "time": 223.17418357366,
+        "time": 300.43129392899226,
         "length": 0
       },
       {
-        "time": 1366.4144105007147,
+        "time": 375.07351962910946,
+        "length": 0
+      },
+      {
+        "time": 690.2186020607642,
+        "length": 0
+      },
+      {
+        "time": 1054.8426694330137,
+        "length": 0
+      },
+      {
+        "time": 1298.2653319441517,
         "length": 0
       }
     ],
     "bed_utilization": [],
     "rejected_patients": 0,
-    "total_patients": 3,
+    "total_patients": 6,
     "stats": {
-      "total_patients": 3,
-      "treated_patients": 3,
+      "total_patients": 6,
+      "treated_patients": 6,
       "rejected_patients": 0,
       "rejection_rate": 0.0,
       "average_waiting_time": 0.0,
@@ -250,5 +216,5 @@
   "parameters": {
     "mean_inter_arrival": 240.0
   },
-  "timestamp": "2025-08-02T12:17:07.961402"
+  "timestamp": "2025-08-11T22:21:29.059464"
 }

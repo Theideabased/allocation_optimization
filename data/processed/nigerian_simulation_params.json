@@ -1,60 +1,60 @@
 {
   "mean_inter_arrival_time": 0.72,
   "acuity_distribution": {
-    "1": 0.047,
-    "2": 0.26,
-    "3": 0.3445,
-    "4": 0.245,
-    "5": 0.1035
+    "1": 0.0455,
+    "2": 0.2605,
+    "3": 0.338,
+    "4": 0.2475,
+    "5": 0.1085
   },
   "treatment_time_by_acuity": {
-    "1": 136.7127659574468,
-    "2": 104.91923076923077,
-    "3": 64.15820029027576,
-    "4": 43.86530612244898,
-    "5": 31.23671497584541
+    "1": 135.01098901098902,
+    "2": 104.84836852207293,
+    "3": 62.710059171597635,
+    "4": 44.01414141414141,
+    "5": 29.70967741935484
   },
   "waiting_time_by_acuity": {
-    "1": 19.77659574468085,
-    "2": 57.62692307692308,
-    "3": 147.5732946298984,
-    "4": 203.22448979591837,
-    "5": 303.4927536231884
+    "1": 18.186813186813186,
+    "2": 57.48560460652591,
+    "3": 141.32248520710058,
+    "4": 214.56969696969696,
+    "5": 260.6589861751152
   },
   "condition_prevalence": {
-    "malaria": 0.2375,
-    "respiratory_infections": 0.184,
+    "malaria": 0.2335,
+    "respiratory_infections": 0.1875,
     "trauma": 0.146,
-    "road_traffic_accidents": 0.146,
-    "hypertensive_crisis": 0.0985,
-    "gastroenteritis": 0.0705,
-    "sickle_cell_crisis": 0.0255,
-    "obstetric_emergencies": 0.02,
-    "malnutrition": 0.0185,
-    "stroke": 0.017,
-    "diabetes_complications": 0.015,
-    "heart_failure": 0.013,
-    "birth_complications": 0.0085
+    "road_traffic_accidents": 0.1295,
+    "hypertensive_crisis": 0.0965,
+    "gastroenteritis": 0.076,
+    "obstetric_emergencies": 0.028,
+    "sickle_cell_crisis": 0.024,
+    "malnutrition": 0.0235,
+    "diabetes_complications": 0.0205,
+    "stroke": 0.0195,
+    "birth_complications": 0.0085,
+    "heart_failure": 0.007
   },
   "seasonal_factors": {
     "Rainy Season": 2000
   },
   "cost_parameters": {
-    "avg_cost_naira": 24037.7185,
+    "avg_cost_naira": 23154.842,
     "cost_by_condition": {
-      "birth_complications": 20595.352941176472,
-      "diabetes_complications": 17458.533333333333,
-      "gastroenteritis": 18338.843971631206,
-      "heart_failure": 64752.46153846154,
-      "hypertensive_crisis": 26794.852791878173,
-      "malaria": 12230.456842105263,
-      "malnutrition": 18406.513513513513,
-      "obstetric_emergencies": 38978.6,
-      "respiratory_infections": 15507.122282608696,
-      "road_traffic_accidents": 50669.27739726027,
-      "sickle_cell_crisis": 18877.274509803923,
-      "stroke": 77155.08823529411,
-      "trauma": 18890.12671232877
+      "birth_complications": 20977.470588235294,
+      "diabetes_complications": 18298.926829268294,
+      "gastroenteritis": 18104.32894736842,
+      "heart_failure": 47104.21428571428,
+      "hypertensive_crisis": 28733.067357512955,
+      "malaria": 12460.706638115631,
+      "malnutrition": 16620.212765957447,
+      "obstetric_emergencies": 40898.28571428572,
+      "respiratory_infections": 14707.458666666667,
+      "road_traffic_accidents": 48096.61003861004,
+      "sickle_cell_crisis": 18324.6875,
+      "stroke": 73027.1282051282,
+      "trauma": 19367.965753424658
     }
   }
 }

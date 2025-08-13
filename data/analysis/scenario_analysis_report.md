@@ -24,8 +24,8 @@ This report presents a comprehensive analysis of Emergency Department bed alloca
 
 | Strategy | Patients | Avg Wait Time | Bed Utilization |
 |----------|----------|---------------|----------------|
-| FIFO | 2 | 0.0 min | 0.0% |
-| OPTIMIZED | 3 | 0.0 min | 0.0% |
+| FIFO | 7 | 0.0 min | 0.0% |
+| OPTIMIZED | 9 | 0.0 min | 0.0% |
 
 ### Moderate demand period
 
@@ -38,8 +38,8 @@ This report presents a comprehensive analysis of Emergency Department bed alloca
 
 | Strategy | Patients | Avg Wait Time | Bed Utilization |
 |----------|----------|---------------|----------------|
-| FIFO | 14 | 0.0 min | 0.0% |
-| OPTIMIZED | 15 | 0.0 min | 0.0% |
+| FIFO | 22 | 0.0 min | 0.0% |
+| OPTIMIZED | 18 | 0.0 min | 0.0% |
 
 ### High demand period
 
@@ -52,8 +52,8 @@ This report presents a comprehensive analysis of Emergency Department bed alloca
 
 | Strategy | Patients | Avg Wait Time | Bed Utilization |
 |----------|----------|---------------|----------------|
-| FIFO | 27 | 0.0 min | 0.0% |
-| OPTIMIZED | 25 | 0.9 min | 0.0% |
+| FIFO | 32 | 0.0 min | 0.0% |
+| OPTIMIZED | 27 | 0.0 min | 0.0% |
 
 ### Peak demand period
 
@@ -66,8 +66,8 @@ This report presents a comprehensive analysis of Emergency Department bed alloca
 
 | Strategy | Patients | Avg Wait Time | Bed Utilization |
 |----------|----------|---------------|----------------|
-| FIFO | 41 | 0.0 min | 0.0% |
-| OPTIMIZED | 28 | 0.3 min | 0.0% |
+| FIFO | 52 | 0.0 min | 0.0% |
+| OPTIMIZED | 45 | 37.4 min | 0.0% |
 
 ### Crisis demand period
 
@@ -80,8 +80,8 @@ This report presents a comprehensive analysis of Emergency Department bed alloca
 
 | Strategy | Patients | Avg Wait Time | Bed Utilization |
 |----------|----------|---------------|----------------|
-| FIFO | 59 | 0.0 min | 0.0% |
-| OPTIMIZED | 67 | 15.6 min | 0.0% |
+| FIFO | 65 | 0.0 min | 0.0% |
+| OPTIMIZED | 43 | 0.0 min | 0.0% |
 
 ## Key Findings
 

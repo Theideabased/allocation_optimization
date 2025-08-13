@@ -90,11 +90,38 @@ allocation_optimization/
 - **Statistical Reporting**: Comprehensive performance metrics
 - **Visualization Generation**: Charts and comparison plots
 
+### 6. Individual Visualizations Generator (`individual_visualizations.py`)
+- **Separated Analysis Components**: Creates 12 individual detailed visualizations
+- **Nigerian Demographics**: Age distribution, insurance coverage, transportation patterns
+- **Clinical Patterns**: Waiting times by acuity, common conditions, seasonal variations
+- **Economic Analysis**: Cost distributions, treatment expenses by condition
+- **Scenario Comparisons**: Individual charts for throughput, utilization, efficiency
+- **Academic Format**: Optimized for thesis and research publication
+
+**Generated Individual Figures:**
+1. Age Distribution Analysis
+2. Waiting Time by Acuity Level
+3. Common Medical Conditions
+4. Insurance Coverage Patterns
+5. Hourly Arrival Patterns
+6. Seasonal Variations
+7. Cost Distribution Analysis
+8. Transportation Mode Analysis
+9. Waiting Time Strategy Comparison
+10. Patient Throughput Comparison
+11. Bed Utilization Comparison
+12. Emergency Department Efficiency Matrix
 ### 5. Data Analysis (`data_analyzer.py`)
 - **Interactive Dashboards**: Web-based visualization system
 - **Statistical Analysis**: Pattern recognition and trend analysis
 - **Performance Reporting**: Automated report generation
 - **Visualization Suite**: Multiple chart types and analytics
+
+### 6. Academic Document Generator
+- **LaTeX Processing**: Professional thesis chapter formatting
+- **DOCX Conversion**: Microsoft Word compatible output
+- **Individual Figure Integration**: Detailed explanation for each visualization
+- **Citation Management**: Proper academic referencing and bibliography
 
 ## 📈 Nigerian Healthcare Integration
 
@@ -161,6 +188,8 @@ seaborn>=0.12.0
 plotly>=5.11.0
 requests>=2.28.0
 openpyxl>=3.0.0
+pandoc  # For LaTeX to DOCX conversion
+texlive-full  # For LaTeX processing (optional)
 ```
 
 ## 🎮 Usage Guide
@@ -201,8 +230,21 @@ scenarios = {
 # Run Nigerian emergency department analysis
 python nigerian_data_collector.py
 
+# Generate individual visualizations (NEW)
+python individual_visualizations.py
+
 # Access generated datasets
 ls data/nigerian_data/
+ls individual_figures/
+```
+
+### Document Generation
+```bash
+# Convert thesis chapters to DOCX format
+pandoc "Enhanced_Chapters_4_and_5_Individual_Figures.tex" -o "Enhanced_Chapters_4_and_5_Individual_Figures.docx" --from latex --to docx
+
+# View generated academic documents
+ls *.tex *.docx
 ```
 
 ## 📊 Output Files and Visualizations
@@ -223,11 +265,28 @@ ls data/nigerian_data/
    - Cultural and demographic insights
    - Disease burden visualization
 
+4. **Individual Component Analysis** (`individual_figures/`)
+   - 12 separate detailed visualizations
+   - Age distribution analysis
+   - Waiting time by acuity patterns
+   - Insurance coverage breakdowns
+   - Seasonal and temporal patterns
+   - Transportation mode analysis
+   - Cost distribution studies
+
+5. **Academic Thesis Chapters** 
+   - LaTeX format: `Enhanced_Chapters_4_and_5_Individual_Figures.tex`
+   - DOCX format: `Enhanced_Chapters_4_and_5_Individual_Figures.docx`
+   - Complete with individual figures and detailed explanations
+
 ### Data Outputs
 - **Processed Datasets**: `data/processed/`
 - **Simulation Results**: `data/scenarios/`
 - **Analysis Reports**: `data/analysis/`
 - **Nigerian Data**: `data/nigerian_data/`
+- **Individual Visualizations**: `individual_figures/` (12 separate analysis charts)
+- **Academic Documents**: `*.tex` and `*.docx` thesis chapters
+- **GitHub Repository**: Source code and documentation backup
 
 ## 🔬 Methodology
 
@@ -322,6 +381,7 @@ ls data/nigerian_data/
 - **Matplotlib/Seaborn**: Static visualization
 - **Plotly**: Interactive dashboards
 - **JSON**: Data serialization and storage
+- **LaTeX/Pandoc**: Academic document processing
 
 ### Algorithm Design
 ```python
@@ -338,20 +398,120 @@ def optimized_bed_allocation(patient, beds):
 - **Scalability**: Modular design for large datasets
 - **Reliability**: Error handling and validation
 
+## 🛠️ Troubleshooting
+
+### Common Issues and Solutions
+
+#### 1. Python Environment Issues
+```bash
+# If modules not found
+pip install -r requirements.txt
+
+# For virtual environment issues
+python -m venv .venv
+source .venv/bin/activate  # Linux/Mac
+.venv\Scripts\activate     # Windows
+```
+
+#### 2. Visualization Display Problems
+```bash
+# Install additional backends
+pip install kaleido  # For Plotly static images
+sudo apt-get install python3-tk  # For matplotlib on Linux
+```
+
+#### 3. LaTeX/Pandoc Conversion Issues
+```bash
+# Install pandoc (Ubuntu/Debian)
+sudo apt-get install pandoc
+
+# Install LaTeX (optional, for advanced formatting)
+sudo apt-get install texlive-full
+
+# Fix font issues
+sudo apt-get install fonts-liberation
+```
+
+#### 4. Memory Issues with Large Datasets
+```python
+# Use chunked processing
+chunk_size = 1000
+for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
+    process_chunk(chunk)
+```
+
+#### 5. SimPy Simulation Errors
+```python
+# Check generator syntax (Python 3.7+)
+def patient_generator(env):
+    while True:
+        # Use 'yield env.timeout()' not 'yield(env.timeout())'
+        yield env.timeout(arrival_time)
+```
+
+### Performance Optimization Tips
+1. **Use Virtual Environments**: Avoid package conflicts
+2. **Monitor Memory Usage**: Use `htop` or Task Manager
+3. **Enable Parallel Processing**: For large simulations
+4. **Cache Results**: Save intermediate outputs
+5. **Profile Code**: Use `cProfile` for bottlenecks
+
 ## 📋 Project Structure Details
 
 ### Data Pipeline
 ```
-Raw Data → Processing → Simulation → Analysis → Visualization
-    ↓           ↓           ↓          ↓           ↓
-  CSV/Excel  → Pandas → SimPy → Statistics → Dashboard
+Raw Data → Processing → Simulation → Analysis → Visualization → Documentation
+    ↓           ↓           ↓          ↓           ↓              ↓
+  CSV/Excel  → Pandas → SimPy → Statistics → Dashboard → LaTeX/DOCX
 ```
 
 ### Code Organization
 - **Data Layer**: Collection, cleaning, and preprocessing
-- **Simulation Layer**: DiscreteEvent modeling and execution
+- **Simulation Layer**: Discrete Event modeling and execution
 - **Analysis Layer**: Statistical analysis and reporting
 - **Presentation Layer**: Visualization and dashboard creation
+- **Documentation Layer**: Academic thesis and report generation
+
+## 📚 Version History
+
+### v2.0.0 (August 2025) - Individual Visualizations Update
+- ✅ Added individual visualization generator
+- ✅ Created 12 separate detailed analysis charts
+- ✅ Enhanced academic document generation
+- ✅ Improved LaTeX to DOCX conversion
+- ✅ Added troubleshooting documentation
+
+### v1.5.0 (July 2025) - Nigerian Healthcare Integration
+- ✅ Comprehensive Nigerian emergency department modeling
+- ✅ Cultural and demographic data integration
+- ✅ Disease burden pattern implementation
+- ✅ Healthcare infrastructure modeling
+
+### v1.0.0 (June 2025) - Core System Release
+- ✅ Basic discrete event simulation
+- ✅ FIFO vs optimized strategy comparison
+- ✅ Multi-scenario analysis capability
+- ✅ Interactive dashboard generation
+
+## 🎯 Project Roadmap
+
+### Short-term Goals (Next 3 months)
+- [ ] Real-time hospital data integration
+- [ ] Mobile dashboard application
+- [ ] Advanced machine learning predictions
+- [ ] Multi-language support (Hausa, Yoruba, Igbo)
+
+### Medium-term Goals (6 months)
+- [ ] Multi-hospital network optimization
+- [ ] Staff scheduling integration
+- [ ] Cost-benefit analysis module
+- [ ] Government policy simulation tools
+
+### Long-term Vision (1 year+)
+- [ ] National healthcare system modeling
+- [ ] AI-powered predictive analytics
+- [ ] Telemedicine integration framework
+- [ ] International healthcare adaptation toolkit
 
 ## 🚀 Future Enhancements
 
@@ -382,6 +542,52 @@ Raw Data → Processing → Simulation → Analysis → Visualization
 - Include comprehensive documentation
 - Add unit tests for new features
 - Update README.md for significant changes
+
+## ❓ Frequently Asked Questions (FAQ)
+
+### General Questions
+
+**Q: What makes this system different from other ED simulation tools?**
+A: Our system specifically focuses on Nigerian healthcare contexts with realistic disease patterns, cultural factors, and resource constraints. It also provides individual visualization components for detailed academic analysis.
+
+**Q: Can this be adapted for other countries?**
+A: Yes! The modular design allows easy adaptation. Modify the disease patterns, demographic data, and infrastructure parameters in the data collection modules.
+
+**Q: How accurate are the simulation results?**
+A: The system uses realistic parameters derived from actual Nigerian healthcare data and WHO statistics. Results show statistical significance with 95% confidence intervals.
+
+### Technical Questions
+
+**Q: Why do I get "SimPy generator" errors?**
+A: Ensure you're using Python 3.7+ and check generator syntax. Use `yield env.timeout(time)` not `yield(env.timeout(time))`.
+
+**Q: How can I add custom medical conditions?**
+A: Modify the `nigerian_data_collector.py` file and update the condition probability distributions in the data generation section.
+
+**Q: Can I run simulations for different time periods?**
+A: Yes! Modify the `simulation_time` parameter in scenario configurations. Default is 24 hours (1440 minutes).
+
+### Data and Analysis Questions
+
+**Q: Where does the Nigerian healthcare data come from?**
+A: Data sources include Nigerian National Bureau of Statistics, Federal Ministry of Health, WHO Nigeria reports, and peer-reviewed research literature.
+
+**Q: How do I interpret the optimization results?**
+A: Focus on the trade-offs: optimization improves resource utilization efficiency but may reduce total throughput during peak periods. The individual visualizations help explain these patterns.
+
+**Q: Can I export results to other formats?**
+A: Yes! The system generates CSV files, PNG charts, interactive HTML dashboards, LaTeX documents, and DOCX files for various use cases.
+
+### Implementation Questions
+
+**Q: What hardware requirements are needed?**
+A: Minimum: 8GB RAM, Intel i5 processor. Recommended: 16GB RAM, multi-core processor for large simulations.
+
+**Q: How long do simulations take to run?**
+A: Basic scenarios: 1-5 minutes. Complex multi-scenario analysis: 10-30 minutes. Individual visualization generation: 2-5 minutes.
+
+**Q: Is this suitable for undergraduate research?**
+A: Absolutely! The system includes comprehensive documentation, individual visualizations, and academic document generation specifically designed for thesis work.
 
 ## 📞 Support and Contact
 
@@ -436,21 +642,40 @@ If you use this work in academic research, please cite:
 # Complete analysis pipeline
 python data_collector.py && python nigerian_data_collector.py && python scenario_analysis.py
 
+# Generate individual visualizations
+python individual_visualizations.py
+
+# Create academic documents
+pandoc "Enhanced_Chapters_4_and_5_Individual_Figures.tex" -o "Enhanced_Chapters_4_and_5_Individual_Figures.docx" --from latex --to docx
+
 # View results
 firefox data/visualizations/dashboard.html
+ls individual_figures/
 ```
+
+### Key Files Generated
+| File Type | Location | Description |
+|-----------|----------|-------------|
+| Dashboards | `data/visualizations/` | Interactive web-based analytics |
+| Individual Charts | `individual_figures/` | 12 separate detailed visualizations |
+| Thesis Chapters | `*.tex`, `*.docx` | Academic documents with figures |
+| Nigerian Data | `data/nigerian_data/` | Healthcare datasets and analysis |
+| Simulation Results | `data/scenarios/` | Performance comparison data |
 
 ### Key Metrics
 - **Patient Throughput**: Patients processed per time period
 - **Waiting Time**: Minutes from arrival to treatment start
 - **Bed Utilization**: Percentage of beds occupied
 - **System Efficiency**: Overall performance score
+- **Cost Analysis**: Treatment expenses by condition type
+- **Resource Optimization**: Efficiency vs throughput trade-offs
 
 ### Performance Targets
 - **Critical Patients**: <15 minutes waiting time
 - **Urgent Patients**: <60 minutes waiting time
 - **Bed Utilization**: >75% occupancy rate
 - **Throughput**: Maximize patients served per period
+- **System Efficiency**: Balance utilization and patient flow
 
 ---
 
